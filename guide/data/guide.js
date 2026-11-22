@@ -38,12 +38,12 @@ window.GUIDE = {
 
   builds: [
     { id: 'sv-weave', spec: 'sv', ps: 'weave', main: true, name: 'SV Weave', sub: 'Lone Wolf, no pet',
-      talents: '-00530501114-530200230050220151', pet: null, difficulty: 'Hard',
+      talents: '-00530501114-500230230050220151', pet: null, difficulty: 'Hard',
       dps: { 90: 1275.4, 180: 1253.4, 300: 1242.3 },
       sources: { auto: 264, shots: 424, melee: 494, pet: 0, other: 72 },
       when: 'The top hunter DPS in Forever, on any boss you can stand next to. Gear a slow two-hander with a slow bow (The Blackrock Slicer with Deep Jungle Rifle or Bloodseeker).',
       notes: ["Can't weave a fight? The same talents at range do 960, about what the SV Turret respec does."],
-      talentValues: { 'Lethal Attacks': [56.8, 11.1], 'Improved Stings': [25.0, 8.7], 'Careful Aim': [84.2, 16.8], 'Improved Arcane Shot': [13.7, null], 'Lone Wolf': [207.5, null], 'Trueshot Aura': [19.3, null], 'Mortal Shots': [35.6, 8.9], 'Improved Tracking': [59.3, 11.8], 'Deflection': [0, 0], 'Savage Strikes': [13.4, 6.6], 'Clever Traps': [8.8, 4.4], 'Surefooted': [40.2, 12.7], "Predator's Edge": [34.6, 7.3], 'Resourcefulness': [79.5, 3.4], 'Expose Prey': [69.3, 21.2], 'Strider Kick': [81.0, null], 'Lightning Reflexes': [79.4, 16.3], 'Lacerating Strikes': [18.7, null] } },
+      talentValues: { 'Lethal Attacks': [56.8, 11.1], 'Improved Stings': [25.0, 8.7], 'Careful Aim': [84.2, 16.8], 'Improved Arcane Shot': [13.7, null], 'Lone Wolf': [207.5, null], 'Trueshot Aura': [19.3, null], 'Mortal Shots': [35.6, 8.9], 'Improved Tracking': [59.3, 11.8], 'Survivalist': [0, 0], 'Savage Strikes': [13.4, 6.6], 'Clever Traps': [8.8, 4.4], 'Surefooted': [40.2, 12.7], "Predator's Edge": [34.6, 7.3], 'Resourcefulness': [79.5, 3.4], 'Expose Prey': [69.3, 21.2], 'Strider Kick': [81.0, null], 'Lightning Reflexes': [79.4, 16.3], 'Lacerating Strikes': [18.7, null] } },
 
     { id: 'sv-turret', spec: 'sv', ps: 'weave', psLabel: 'Turret', name: 'SV Turret', sub: 'respec for range, no pet',
       talents: '3-00510503113-52225303000021004', pet: null, difficulty: 'Easy',
@@ -54,15 +54,15 @@ window.GUIDE = {
       talentValues: { 'Deadly Aspects': [49.7, 14.8], 'Lethal Attacks': [42.0, 8.3], 'Improved Stings': [7.8, null], 'Careful Aim': [54.0, 10.8], 'Improved Arcane Shot': [35.1, 16.1], 'Lone Wolf': [161.6, null], 'Trueshot Aura': [26.4, null], 'Mortal Shots': [38.5, 12.9], 'Improved Tracking': [46.2, 9.3], 'Deflection': [0, 0], 'Entrapment': [0, 0], 'Savage Strikes': [0, 0], 'Survivalist': [0, 0], 'Improved Wing Clip': [0, 0], 'Surefooted': [0.8, 0.3], 'Resourcefulness': [3.0, -0.7], 'Expose Prey': [-0.4, null], 'Lightning Reflexes': [52.0, 12.9] } },
 
     { id: 'sv-melee', spec: 'sv', ps: 'melee', main: true, name: 'SV Melee', sub: 'Raptor + hawks',
-      talents: '53200005001-005005-5302002300500221', pet: 'Raptor', difficulty: 'Medium',
+      talents: '53200005001-005005-5002302300500221', pet: 'Raptor', difficulty: 'Medium',
       dps: { 90: 1015.2, 180: 984.7, 300: 965.9 },
       sources: { auto: 27, shots: 70, melee: 497, pet: 272, other: 118 },
       when: 'Dual wield in melee with Aspect of the Beast, a Raptor and two hawks. No weaving: you step out only for Serpent Sting, with Strider Kick speeding you up. Crusader on the main hand, and Careful Aim makes Intellect count.',
       notes: ["Mana-safe swap: Resourcefulness 2/2 for Survivalist's Discipline costs 14 DPS in a 3 minute fight with full consumables, but does 94 more when mana is tight. Hover either talent for the details."],
-      talentValues: { 'Deadly Aspects': [75.7, 9.6], 'Endurance Training': [0, 0], 'Focused Fire': [18.7, 9.4], 'Unleashed Fury': [31.5, 6.3], 'Summon Hawk': [81.6, null], 'Lethal Attacks': [37.3, 7.5], 'Careful Aim': [60.7, 12.1], 'Improved Tracking': [34.8, 7.0], 'Deflection': [0, 0], 'Savage Strikes': [8.2, 4.1], 'Clever Traps': [16.8, 8.4], 'Surefooted': [38.0, 12.8], "Predator's Edge": [55.6, 11.3], 'Expose Prey': [53.9, 18.7], "Survivalist's Discipline": [20.8, 14.5], 'Strider Kick': [54.0, null] } },
+      talentValues: { 'Deadly Aspects': [75.7, 9.6], 'Endurance Training': [0, 0], 'Focused Fire': [18.7, 9.4], 'Unleashed Fury': [31.5, 6.3], 'Summon Hawk': [81.6, null], 'Lethal Attacks': [37.3, 7.5], 'Careful Aim': [60.7, 12.1], 'Improved Tracking': [34.8, 7.0], 'Survivalist': [0, 0], 'Savage Strikes': [8.2, 4.1], 'Clever Traps': [16.8, 8.4], 'Surefooted': [38.0, 12.8], "Predator's Edge": [55.6, 11.3], 'Expose Prey': [53.9, 18.7], "Survivalist's Discipline": [20.8, 14.5], 'Strider Kick': [54.0, null] } },
 
     { id: 'sv-melee-lw', spec: 'sv', ps: 'melee', name: 'SV Melee, Lone Wolf', sub: 'no pet',
-      talents: '5-005315001-530200230050022151', pet: null, difficulty: 'Medium', valuesFrom: 'sv-melee',
+      talents: '5-005315001-500230230050022151', pet: null, difficulty: 'Medium', valuesFrom: 'sv-melee',
       dps: { 90: 974.7, 180: 955.3, 300: 942.0 },
       when: 'No pet to keep alive: fights where the pet dies to cleave or AoE, or if you don\'t want one. 29 less on a 3 minute boss, 24 less at 5 minutes.',
       notes: [] },
