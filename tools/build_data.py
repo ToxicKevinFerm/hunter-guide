@@ -18,6 +18,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--forever', required=True)
 ap.add_argument('--runs', required=True)
 ap.add_argument('--out', required=True)
+# Local preview only: loadouts this runs folder lacks are copied from an older data.js, titled as old.
+ap.add_argument('--keep-old', default='')
 a = ap.parse_args()
 
 db = json.load(open(os.path.join(a.forever, 'assets/database/db.json')))
@@ -25,8 +27,9 @@ items = {it['id']: it for it in db['items']}
 
 
 # The two-piece set card (user, 2026-11-20): the PvP set in its best two pieces and the Devilsaur pair.
-SET_SLOTS = ('head', 'shoulder', 'chest', 'hands', 'legs', 'feet')
-SET_NOTES = {"Champion's Pursuit": 'PvP set, two pieces: +20 Agility', 'Devilsaur Armor': 'Devilsaur, two pieces: +2% hit'}
+SET_SLOTS = ('head', 'shoulder', 'chest', 'wrist', 'hands', 'waist', 'legs', 'feet')
+SET_NOTES = {"Champion's Pursuit": 'PvP set, two pieces: +20 Agility', 'Devilsaur Armor': 'Devilsaur, two pieces: +2% hit',
+             'Beastmaster Armor': 'Beastmaster, four pieces: +8 mp5, Sudden Insight'}
 # Quests the item database marks Alliance that both factions can do (user, 2026-11-20): Mapping the Way Forward.
 BOTH_FACTIONS_QUESTS = {95925}
 
@@ -309,12 +312,13 @@ def spec_with_label(slot, v):
 
 # nweave-* are the normal weave sets, picked under Weave beside the max weave ones (weave-*); bmturret-* the Beast
 # Mastery turret sets, picked under Turret beside the Marksmanship ones (turret-*).
-IDS = ['weave-max', 'weave-max-av', 'weave-cheap', 'nweave-max', 'nweave-max-av', 'nweave-cheap', 'turret-max', 'turret-max-av', 'turret-cheap', 'bmturret-max',
-       'bmturret-max-av', 'bmturret-cheap', 'melee-max', 'melee-max-av', 'melee-cheap']
-IDS = [i for i in IDS if os.path.exists(os.path.join(a.runs, f'{i}.guide.json'))]
-GROUP_ORDER = ['weapons_ranged', 'weapons', 'main_hand', 'off_hand', 'two_hand', 'ranged', 'head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist',
-               'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2', 'sets']
-NOTES = {'sets': 'Two pieces swapped in together, against the set; the rest stays as it is',
+# mmpet-* MM Turret with a pet, meleelw-* SV Melee with no pet (Lone Wolf), picked under Turret and Melee (2026-11-26).
+IDS = [f'{p}-{t}' for p in ('weave', 'nweave', 'turret', 'mmpet', 'bmturret', 'melee', 'meleelw') for t in ('max', 'max-av', 'cheap')]
+IDS = [i for i in IDS if os.path.exists(os.path.join(a.runs, f'{i}.guide.json')) and i in meta['loadouts']]
+# Set bonuses first (user, 2026-11-26), then the weapons and the slots.
+GROUP_ORDER = ['sets', 'weapons_ranged', 'weapons', 'main_hand', 'off_hand', 'two_hand', 'ranged', 'head', 'neck', 'shoulder', 'back', 'chest', 'wrist',
+               'hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2']
+NOTES = {'sets': 'Set pieces swapped in together, against the set; the rest stays as it is',
          'weapons_ranged': 'Weave: the two-hander and the bow are picked together',
          'weapons': 'With the set\'s ranged weapon', 'ranged': 'With the set\'s melee weapons',
          'main_hand': 'One-handers beside the set\'s off hand', 'off_hand': 'Beside the set\'s main hand',
@@ -326,18 +330,19 @@ NOTES = {'sets': 'Two pieces swapped in together, against the set; the rest stay
 # rerun: the build stops if a set's gear wears anything else there. The card shows WHY as a hover on its title.
 BIS_OVERRIDE = {('turret', 'ranged'): {'item': 19107, 'label': 'Why Bloodseeker?', 'why': [
     "A free quest reward that is practically the same as Eaglehorn Long Bow.",
-    "Lone boss: 1.1% behind on this 3 minute fight, practically the same. Only long single-target fights lean toward a "
-    "fast bow (about 6% at 5 minutes).",
+    "Lone boss: {gap}, practically the same. Only long single-target fights lean toward a fast bow.",
     "Trash you Volley: Bloodseeker pulls ahead, about +75 DPS on a pack of four. Volley pauses Auto Shot, so its bigger "
     "shots and Multi-Shots (13% harder) count for more.",
     "Cleave: a tie while you stay on the boss, about 2% behind when you swap to kill adds.",
     "A 30 minute run of bosses, cleave and packs: within 1% either way, and ahead once Volleyed trash is a third of your "
     "combat time.",
     "Rather spend gold? Dwarven Hand Cannon was ahead of both in every mix."]}}
+# MM with a pet keeps Bloodseeker too: the ruling covers every turret set.
+BIS_OVERRIDE[('mmpet', 'ranged')] = BIS_OVERRIDE[('turret', 'ranged')]
 # Beast Mastery turret keeps Bloodseeker too (the ruling covers every turret set); its gap was measured on its own sets.
 BIS_OVERRIDE[('bmturret', 'ranged')] = {'item': 19107, 'label': 'Why Bloodseeker?', 'why': [
     "A free quest reward. Every turret set wears it.",
-    "Lone boss on Beast Mastery: Eaglehorn Long Bow is about 2% ahead on this 3 minute fight (+19 on Max, +18 on Cheap).",
+    "Lone boss on Beast Mastery: {gap}.",
     "The trash, cleave and raid night comparisons were run on Marksmanship, where Bloodseeker pulls ahead on trash you "
     "Volley and ends within 1% over a night.",
     "Rather spend gold? Eaglehorn Long Bow or a Hawkeye Bow of Agility."]}
@@ -454,7 +459,11 @@ for lid in IDS:
         rows.sort(key=lambda r: -r['d'])
         group = {'id': g, 'best': best, 'rows': rows, 'note': note}
         if override:
-            group['why'] = {'label': override['label'], 'lines': override['why']}
+            # {gap}: Eaglehorn Long Bow's lead on this set, from its row on this card.
+            eag = next((r for r in rows if any(v[0] == 13023 for v in r['move'].values())), None)
+            gap_txt = (f"Eaglehorn Long Bow is {eag['d'] / runs[g]['base'] * 100:.1f}% ahead on this 3 minute fight ({eag['d']:+.0f} on "
+                       f"this set)") if eag else 'Eaglehorn Long Bow is about the same on this 3 minute fight'
+            group['why'] = {'label': override['label'], 'lines': [l.replace('{gap}', gap_txt) for l in override['why']]}
         if shift:
             group['shift'] = shift
         if g in scen:
@@ -470,7 +479,27 @@ for lid in IDS:
         if spec[2]:
             used_suffixes.setdefault(spec[0], set()).add(spec[2])
     loadouts[lid] = {'title': m['title'], 'build': m['build'], 'talents': m['talents'], 'rotation': m['rotation'],
-                     'dps': m['dps'], 'hit': m['hit'], 'vsOther': m['vsOther'], 'talentLink': m['talentLink'], 'simLink': m['simLink'], 'gear': full, 'groups': groups}
+                     'dps': m['dps'], 'dpsTracked': m.get('dpsTracked'), 'hit': m['hit'], 'vsOther': m['vsOther'], 'talentLink': m['talentLink'], 'simLink': m['simLink'], 'gear': full, 'groups': groups}
+    # "What about Beastmaster?" on the turret sets (user, 2026-11-26): the best four pieces on this 3 minute boss (the
+    # Set bonuses card) and the long fight set, which wears them, at 4 and 5 minutes.
+    if lid.split('-')[0] in ('turret', 'mmpet', 'bmturret') and not lid.endswith('-cheap'):
+        bmrow = next((r for g in groups if g['id'] == 'sets' for r in g['rows']
+                      if len(r['move']) == 4 and all(items[v[0]].get('setName') == 'Beastmaster Armor' for v in r['move'].values())), None)
+        lpath = os.path.join(a.runs, f'{lid}.long.json')
+        lfj = json.load(open(lpath)) if os.path.exists(lpath) else None
+        at = {x['t']: x['d'] for x in lfj['at']} if lfj else {}
+        lines = ['Beastmaster Armor is the hunter vendor set (Mokvar, Orgrimmar): +8 mana per 5 sec at three pieces, Sudden '
+                 'Insight (mana on 5% of Auto Shots) at four.']
+        if bmrow:
+            lines.append(f"On this 3 minute boss the best four pieces are {-bmrow['d']:.0f} DPS behind this set "
+                         f"({-bmrow['d'] / m['dps'] * 100:.1f}%): close. If you have them, wear them.")
+        if lfj and at.get('4 min', 0) > 8:
+            lines.append(f"Once a fight runs long and the set runs low on mana they pay: the Long fight set wears them and is "
+                         f"{at['4 min']:+.0f} at 4 minutes, {at['5 min']:+.0f} at 5.")
+        elif lfj:
+            lines.append(f"Beast Mastery rarely runs low on mana, so they never pull far ahead: the Long fight set is "
+                         f"{at['4 min']:+.0f} at 4 minutes.")
+        loadouts[lid]['bm'] = {'label': 'What about Beastmaster?', 'lines': lines, 'long': bool(lfj)}
     # <id>.long.json, when measured: the pieces a long fight swaps in and their gain at each length, against this set.
     long_path = os.path.join(a.runs, f'{lid}.long.json')
     if os.path.exists(long_path):
@@ -480,14 +509,35 @@ for lid in IDS:
             used_items.add(spec[0])
         loadouts[lid]['long'] = lf
 
+old_items = {}
+if a.keep_old:
+    _s = open(a.keep_old).read()
+    old = json.loads(_s[_s.index('{'):_s.rindex('}') + 1])
+    for lid, L in old['loadouts'].items():
+        if lid not in loadouts:
+            loadouts[lid] = dict(L, title=L['title'] + ' (old, 11-20)')
+            for spec in list(L['gear'].values()) + [v for g in L['groups'] for r in g['rows'] for v in r['move'].values()] +                     [v for g in L['groups'] for v in g['best'].values()] + list(L.get('long', {}).get('pieces', {}).values()):
+                if spec[0] not in used_items and str(spec[0]) in old['items']:
+                    old_items[spec[0]] = old['items'][str(spec[0])]
+# A spec shows only when its sets exist.
+playstyles = []
+for P in meta['playstyles']:
+    P = dict(P)
+    if P.get('specs'):
+        P['specs'] = [x for x in P['specs'] if any(k.startswith(x['prefix'] + '-') for k in loadouts)]
+        if len(P['specs']) <= 1:
+            P.pop('specs')
+            P.pop('specLabel', None)
+    if any(k.split('-')[0] == P['id'] or k.split('-')[0] in [x['prefix'] for x in P.get('specs', [])] for k in loadouts):
+        playstyles.append(P)
 # The pickers list the biomes and creature types some card has a bonus row for, in CONDS order.
 present = {c for L in loadouts.values() for g in L['groups'] for r in g['rows'] for c in r.get('c', {})}
 data = {
     'meta': meta['meta'],
-    'playstyles': meta['playstyles'],
+    'playstyles': playstyles,
     'conds': [{'id': c, 'axis': v[0], 'label': v[1], 'on': v[2], 'off': v[3]} for c, v in CONDS.items() if c in present],
     'loadouts': loadouts,
-    'items': {i: item_data(i, used_suffixes.get(i, set())) for i in sorted(used_items)},
+    'items': {**{str(k): v for k, v in old_items.items()}, **{i: item_data(i, used_suffixes.get(i, set())) for i in sorted(used_items)}},
     'suffixes': {sid: s['name'] for sid, s in suffixes.items()},
     'enchants': {},
     'howto': meta['howto'],

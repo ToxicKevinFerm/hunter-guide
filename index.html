@@ -79,6 +79,8 @@ section[hidden] { display: none; }
 .dps { text-align: center; }
 .dps b { font-size: 34px; color: var(--hunter); font-family: var(--display); }
 .dps span { color: var(--muted); }
+.dps-trk { font-size: 13px; color: var(--good); }
+.dps-trk b { font-size: 20px; font-family: var(--display); }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 13px; background: #00000033; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
@@ -231,7 +233,7 @@ footer { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line)
 <footer class="wrap" id="foot"></footer>
 <div id="tip" hidden></div>
 
-<script src="data.js?v=1d3a98f8c2"></script>
+<script src="data.js?v=fd0e32c8b1"></script>
 <script>
 const G = window.GUIDE;
 const ICON = n => `https://wow.zamimg.com/images/wow/icons/medium/${n || 'inv_misc_questionmark'}.jpg`;
@@ -247,7 +249,7 @@ const SOURCE_KINDS = [['dungeon', 'Dungeon'], ['quest', 'Quest'], ['craft', 'Cra
   ['bg', 'Battleground'], ['world', 'World drop'], ['unknown', 'Unknown']];
 
 // spec: the pick per playstyle that has one (Weave: max or normal rotation; Turret: MM or BM).
-const state = { ps: 'weave', spec: { weave: 'max', turret: 'mm' }, long: false, tier: 'max', rep: 'av', topn: 4, q: '', srcs: new Set(SOURCE_KINDS.map(s => s[0])), tab: 'gear' };
+const state = { ps: 'weave', spec: { weave: 'max', turret: 'mm', melee: 'pet' }, long: false, tier: 'max', rep: 'av', topn: 4, q: '', srcs: new Set(SOURCE_KINDS.map(s => s[0])), tab: 'gear' };
 const fromHash = () => {
   const p = new URLSearchParams(location.hash.slice(1));
   if (G.playstyles.some(x => x.id === p.get('ps'))) state.ps = p.get('ps');
@@ -328,7 +330,7 @@ function renderDoll() {
     <div class="col">${LEFT.map(slot).join('')}</div>
     <div class="center">
       <h2>${esc(sp ? sp.title : P.name)} · ${tierLabel()}</h2>
-      <div class="dps"><b>${L.dps.toFixed(0)}</b> <span>DPS in the sim</span></div>
+      <div class="dps"><b>${L.dps.toFixed(0)}</b> <span>DPS in the sim</span>${L.dpsTracked ? `<div class="dps-trk"><b>${L.dpsTracked.toFixed(0)}</b> with tracking</div>` : ''}</div>
       <dl class="facts">
         <dt>Build</dt><dd>${esc(L.build)}</dd>
         <dt>Talents</dt><dd><a href="${esc(L.talentLink)}" target="_blank" rel="noopener" title="Open in the Wowhead talent calculator"><code>${esc(L.talents)}</code></a></dd>

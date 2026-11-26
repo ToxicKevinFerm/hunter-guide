@@ -104,6 +104,8 @@ main { padding: 20px 24px 56px; }
 .dps { display: flex; align-items: baseline; gap: 8px; }
 .dps b { font-size: 44px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .dps span { font-size: 14px; color: var(--muted); }
+.dps-trk { margin-top: -8px; font-size: 14px; color: var(--green); }
+.dps-trk b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 16px; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
@@ -237,6 +239,13 @@ main { padding: 20px 24px 56px; }
 
 /* How to gear and Method: prose from data.js */
 .prose { max-width: 860px; }
+.prose [hidden] { display: none !important; }
+.prose .hg-ps { margin: 0 0 14px; }
+.prose .toc { font-size: 14px; color: var(--muted); }
+.prose .toc a { color: var(--text-2); }
+.prose h2 { scroll-margin-top: 16px; }
+.prose li { margin: 0 0 6px; }
+.bmq { margin: 4px 0 0; }
 .prose h2 { font-size: 30px; margin: 34px 0 10px; }
 .prose h3 { font-family: var(--body); font-size: 16px; font-weight: 600; margin: 22px 0 6px; }
 .prose > :first-child { margin-top: 0; }

@@ -6,7 +6,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const $ = id => document.getElementById(id);
 const SLOT_LABEL = { head: 'Head', neck: 'Neck', shoulder: 'Shoulder', back: 'Back', chest: 'Chest', wrist: 'Wrist', hands: 'Hands',
   waist: 'Waist', legs: 'Legs', feet: 'Feet', finger1: 'Ring 1', finger2: 'Ring 2', trinket1: 'Trinket 1', trinket2: 'Trinket 2',
-  main_hand: 'Main hand', off_hand: 'Off hand', ranged: 'Ranged', weapons: 'Weapons', weapons_ranged: 'Weapons + ranged (as a pair)', two_hand: 'Two-hander', sets: 'Two-piece sets' };
+  main_hand: 'Main hand', off_hand: 'Off hand', ranged: 'Ranged', weapons: 'Weapons', weapons_ranged: 'Weapons + ranged (as a pair)', two_hand: 'Two-hander', sets: 'Set bonuses' };
 const LEFT = ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist'];
 const RIGHT = ['hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2'];
 const WEAPONS = ['main_hand', 'off_hand', 'ranged'];
@@ -16,7 +16,7 @@ const SOURCE_KINDS = [['dungeon', 'Dungeon'], ['quest', 'Quest'], ['craft', 'Cra
 
 // spec: the pick per playstyle that has one (Weave: max or normal rotation; Turret: MM or BM).
 // biome, mob: the biome and creature type the cards are ranked for ('' = none, the sets' own boss).
-const state = { ps: 'weave', spec: { weave: 'max', turret: 'mm' }, long: false, tier: 'max', rep: 'av', topn: 4, q: '', srcs: new Set(SOURCE_KINDS.map(s => s[0])), tab: 'gear', biome: '', mob: '' };
+const state = { ps: 'weave', spec: { weave: 'max', turret: 'mm', melee: 'pet' }, long: false, tier: 'max', rep: 'av', topn: 4, q: '', srcs: new Set(SOURCE_KINDS.map(s => s[0])), tab: 'gear', biome: '', mob: '' };
 const CONDS = G.conds || [];
 const condOf = id => CONDS.find(c => c.id === id);
 const fromHash = () => {
@@ -84,7 +84,7 @@ function renderDoll() {
     <div class="center">
       <div><span class="small">${esc(tierLabel())}</span><h2>${esc(sp ? sp.title : P.name)}</h2>
         <p class="target">${esc(G.meta.target || '')}</p></div>
-      <div class="dps"><b>${L.dps.toFixed(0)}</b><span>DPS in the sim</span></div>
+      <div class="dps"><b>${L.dps.toFixed(0)}</b><span>DPS in the sim</span></div>${L.dpsTracked ? `<div class="dps-trk"><b>${L.dpsTracked.toFixed(0)}</b> with tracking</div>` : ''}
       <dl class="facts">
         <dt>Build</dt><dd>${esc(L.build)}</dd>
         <dt>Talents</dt><dd><a href="${esc(L.talentLink)}" target="_blank" rel="noopener" title="Open in the Wowhead talent calculator"><code>${esc(L.talents)}</code></a></dd>
@@ -94,6 +94,7 @@ function renderDoll() {
       </dl>
       ${L.simLink ? `<a class="btn primary" href="${esc(L.simLink)}" target="_blank" rel="noopener">Open this set in WoWSims ↗</a>` : ''}
       ${lf}
+      ${L.bm ? `<p class="bmq"><button class="why" type="button" data-why="bm">${esc(L.bm.label)}</button></p>` : ''}
       <p class="blurb">${esc((sp && sp.blurb) || P.blurb)}</p>
     </div>
     <div class="col right">${RIGHT.map(slot).join('')}</div>
@@ -220,7 +221,7 @@ function bandVars(x, rows) {
 }
 
 // ---------- How much each slot matters: every option of every slot on one shared axis ----------
-const OV_LABEL = { weapons_ranged: 'Two-hander + bow', weapons: 'Weapons', two_hand: 'Two-hander', main_hand: 'Main hand', off_hand: 'Off hand', sets: 'Two-piece sets' };
+const OV_LABEL = { weapons_ranged: 'Two-hander + bow', weapons: 'Weapons', two_hand: 'Two-hander', main_hand: 'Main hand', off_hand: 'Off hand', sets: 'Set bonuses' };
 function renderOverview() {
   const L = loadout();
   const lines = L.groups.map(g => {
@@ -329,7 +330,7 @@ function tipHTML(id, sfx) {
     <div class="src">${it.sources.map(s => `<div class="y">${esc(s)}</div>`).join('') || '<div class="m">No source in the game files</div>'}</div>
     <div class="m">${it.premier ? 'Premier: Cheap sets wear two at most' : it.tier === 'cheap' ? 'In the Cheap sets' : 'Max sets only'}</div>`;
 }
-const whyOf = s => loadout().groups.find(g => g.id === s).why;
+const whyOf = s => s === 'bm' ? loadout().bm : loadout().groups.find(g => g.id === s).why;
 const tip = $('tip');
 document.addEventListener('mousemove', e => {
   const t = e.target.closest('[data-tip], [data-why]');
@@ -409,6 +410,9 @@ function render() {
   $('bar').hidden = state.tab !== 'gear';
   if (state.tab === 'gear') { renderDoll(); renderCond(); renderCards(); }
   if (state.tab === 'all') renderMatrix();
+  // How to gear shows the sections of the playstyle picked at its top.
+  document.querySelectorAll('#howto [data-for]').forEach(el => el.hidden = !el.dataset.for.split(' ').includes(state.ps));
+  document.querySelectorAll('#howto [data-hgps]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hgps === state.ps));
   toHash();
 }
 
@@ -417,7 +421,16 @@ document.addEventListener('click', e => {
   if (t.closest('.modal-close') || t.classList.contains('modal')) { closeModals(); return; }
   if (!t.closest('#srcpick')) $('srcpick').open = false;
   const w = t.closest('[data-why]');
-  if (w) { const why = whyOf(w.dataset.why); openInfo(why.label, why.lines.map(l => `<p>${esc(l)}</p>`).join('')); return; }
+  if (w) {
+    const why = whyOf(w.dataset.why);
+    const go = w.dataset.why === 'bm' && why.long ? '<p><button class="btn primary" type="button" data-long="1">Show the long fight set</button></p>' : '';
+    openInfo(why.label, why.lines.map(l => `<p>${esc(l)}</p>`).join('') + go);
+    return;
+  }
+  const hg = t.closest('a[href^="#hg-"]');
+  if (hg) { e.preventDefault(); const el = $(hg.getAttribute('href').slice(1)); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  const hp = t.closest('[data-hgps]');
+  if (hp) { state.ps = hp.dataset.hgps; render(); return; }
   if (t.closest('[data-srcall]')) { SOURCE_KINDS.forEach(([k]) => state.srcs.add(k)); renderSources(); renderCards(); return; }
   const og = t.closest('[data-grp]');
   if (og) {
@@ -431,7 +444,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.tier) state.tier = b.dataset.tier;
   else if (b.dataset.rep) state.rep = b.dataset.rep;
   else if (b.dataset.spec) state.spec[state.ps] = b.dataset.spec;
-  else if (b.dataset.long) state.long = b.dataset.long === '1';
+  else if (b.dataset.long) { state.long = b.dataset.long === '1'; closeModals(); }
   else if (b.dataset.topn) state.topn = +b.dataset.topn;
   else if (b.dataset.tab) state.tab = b.dataset.tab;
   else if (b.dataset.go) {
