@@ -71,7 +71,7 @@ window.GUIDE = {
       talents: '5-0053452511522051-5', pet: null, difficulty: 'Easy',
       dps: { 90: 1178.3, 180: 1140.5, 300: 1131.8 },
       sources: { auto: 450, shots: 671, melee: 0, pet: 0, other: 20 },
-      when: 'Stand at range and shoot. The best DPS without weaving and the easiest build to play. Bloodseeker, a free quest reward and practically the same as Eaglehorn Long Bow.',
+      when: 'Stand at range and shoot. The best DPS without weaving and the easiest build to play. Deep Jungle Rifle, a slow gun practically the same as Eaglehorn Long Bow.',
       notes: ['Sniper Shot goes last in the priority and once before the pull. Efficiency stays at 4/5 to afford it.'],
       talentValues: { 'Deadly Aspects': [80.8, 13.3], 'Lethal Attacks': [53.5, 10.7], 'Improved Stings': [25.8, 9.1], 'Efficiency': [17.8, 0.4], 'Careful Aim': [63.9, 12.8], 'Rapid Killing': [0, 0], 'Improved Arcane Shot': [59.0, 52.6], 'Lone Wolf': [188.7, null], 'Trueshot Aura': [31.2, null], 'Mortal Shots': [70.6, 14.1], 'Rapid Recuperation': [11.9, 0.8], 'Barrage': [15.0, 7.5], 'Ranged Weapon Specialization': [53.0, 10.6], 'Sniper Shot': [69.3, null], 'Improved Tracking': [53.9, 10.8] } },
 
@@ -498,10 +498,10 @@ window.GUIDE = {
     rows: ['Agility', 'Strength', 'Intellect', 'Attack Power', 'Ranged Attack Power', 'Crit rating', 'Hit rating (under the cap)', 'Haste rating', 'MP5'],
     weights: {
       'sv-weave': [1, 0.22, 0.44, 0.2, 0.2, 0.82, 1.37, 0.52, 0.12],
-      'sv-turret': [1, 0, 0.54, 0, 0.31, 0.74, 1.1, 0.62, 0.32],
+      'sv-turret': [1, 0, 0.52, 0, 0.3, 0.73, 1.11, 0.61, 0.26],
       'sv-melee': [1, 0.37, 0.7, 0.34, 0.15, 1.11, 2.22, 0.92, 0.26],
       'sv-melee-lw': [1, 0.42, 0.61, 0.38, 0.1, 0.95, 2.25, 0.97, 0.28],
-      'mm-turret': [1, 0, 0.89, 0, 0.34, 0.88, 1.34, 0.66, 0.77],
+      'mm-turret': [1, 0, 0.84, 0, 0.34, 0.86, 1.28, 0.64, 0.72],
       'mm-pet': [1, 0, 0.72, 0, 0.33, 0.94, 1.43, 0.62, 0.53],
       'bm-turret': [1, 0, 0.57, 0, 0.34, 0.94, 1.25, 0.56, 0.3],
     },

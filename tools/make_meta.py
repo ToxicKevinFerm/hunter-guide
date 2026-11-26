@@ -122,8 +122,8 @@ playstyles = [
                 'blurb': NWEAVE_BLURB}]},
     {'id': 'turret', 'short': 'Turret', 'name': 'Turret',
      'blurb': 'From range: Marksmanship with or without a pet, or Beast Mastery. The two-hander is only a stat stick. '
-              'Bloodseeker is the bow: a free quest reward, '
-              'practically the same as Eaglehorn Long Bow, and ahead on trash you Volley. Pick a turret rotation: the Auto '
+              'The bow is a slow one, practically the same as Eaglehorn Long Bow and ahead on trash you Volley: Deep '
+              'Jungle Rifle on Marksmanship, Bloodseeker (a free quest reward) with a pet and on Beast Mastery. Pick a turret rotation: the Auto '
               'rotation weaves whenever a two-hander is equipped.',
      # Turret comes as three specs with their own sets: Marksmanship with no pet (turret-*), Marksmanship with a pet
      # (mmpet-*) and Beast Mastery (bmturret-*).
@@ -133,10 +133,10 @@ playstyles = [
                 'prefix': 'mmpet',
                 'blurb': 'Marksmanship from range with a Raptor out instead of Lone Wolf: the Lone Wolf point goes into '
                          'Efficiency. For when you want a pet anyway. The two-hander is only a stat stick and Bloodseeker is '
-                         'the bow, as on the other turret specs.'},
+                         'the bow.'},
                {'id': 'bm', 'short': 'BM', 'name': 'Beast Mastery', 'title': 'Turret · BM', 'prefix': 'bmturret',
                 'blurb': 'Beast Mastery from range with a Raptor and Summon Hawk (Turret (Hawks) rotation). The two-hander '
-                         'is only a stat stick and Bloodseeker is the bow, as on Marksmanship.'}]},
+                         'is only a stat stick and Bloodseeker is the bow.'}]},
     {'id': 'melee', 'short': 'Melee', 'name': 'Survival Melee',
      'blurb': 'Dual wield in melee with hawks (Beast Mastery 16 / Survival 31). Crusader on the main hand; run out for '
               'Serpent Sting while Strider Kick speeds you up.',
@@ -276,7 +276,7 @@ kpis = ['<div class="kpi"><b>8% hit</b><span>The cap against a level 63 boss, me
 if best_pair:
     kpis.append(f'<div class="kpi"><b>Pair the weapons</b><span>Weave: pick the two-hander and the bow together '
                 f'({nm(best_pair["main_hand"][0])} + {nm(best_pair["ranged"][0])} on Max).</span></div>')
-kpis.append('<div class="kpi"><b>Bloodseeker</b><span>Turret: a free quest reward, practically the same as Eaglehorn. Pick a turret '
+kpis.append('<div class="kpi"><b>A slow bow</b><span>Turret: Deep Jungle Rifle or Bloodseeker, practically the same as Eaglehorn. Pick a turret '
             'rotation.</span></div>')
 
 weave_html = ''
@@ -301,10 +301,10 @@ if 'turret-max' in dps:
     cheap2 = gear_of('turret-cheap')['main_hand'][0] if 'turret-cheap' in dps else None
     eag_txt = (f'{eag / dps["turret-max"] * 100:.1f}% behind on the 3 minute boss here ({eag:.0f} DPS on Max)' if eag else
                'about the same on the 3 minute boss here')
-    turret_html = f"""<h3>Turret: Bloodseeker</h3>
-<p>Bloodseeker (3.3 s) is a free quest reward and practically the same as Eaglehorn Long Bow (1.8 s): {eag_txt},
+    turret_html = f"""<h3>Turret: a slow bow</h3>
+<p>A slow bow ({nm(gear_of('turret-max')['ranged'][0])} on Marksmanship, Bloodseeker with a pet and on Beast Mastery) is practically the same as Eaglehorn Long Bow (1.8 s): {eag_txt},
 within about 1% over a raid night of bosses, cleave and packs, and ahead on trash you Volley. Only long single-target
-fights lean toward the fast bow. Why Bloodseeker? next to the ranged slot has the numbers. The melee weapon is only a
+fights lean toward the fast bow. Why not Eaglehorn? next to the ranged slot has the numbers. The melee weapon is only a
 stat stick, since turret never swings it: {nm(two)} is the best on Max{f", with {nm(alt2['move']['main_hand'][0])} {-alt2['d']:.0f} behind" if alt2 else ''}{f" and the best pair of one-handers ({names_of(pair[0]['move'])}) {-pair[0]['d']:.0f} behind" if pair else ''}.{f" Cheap wears {nm(cheap2)}." if cheap2 and cheap2 != two else ''}
 The Weapons, Main hand, Off hand and Two-hander cards list them all. The Auto rotation weaves with any two-hander, so
 with the turret sets choose the Turret rotation or the MM, BM or SV preset build.</p>"""
@@ -511,7 +511,7 @@ kpis2 = [kpi('8% hit', 'The cap against a level 63 boss, melee and ranged. Suref
          kpi('Agility', 'The best stat for every playstyle; weave values it most.')]
 if best_pair:
     kpis2.append(kpi('Pair the weapons', f'Pick the two-hander and the bow together ({nm(best_pair["main_hand"][0])} + {nm(best_pair["ranged"][0])} on Max).', 'weave'))
-kpis2.append(kpi('Bloodseeker', 'A free quest reward, practically the same as Eaglehorn.', 'turret'))
+kpis2.append(kpi('A slow bow', 'Deep Jungle Rifle on Marksmanship, Bloodseeker with a pet and on BM: practically the same as Eaglehorn.', 'turret'))
 if 'melee-max' in dps:
     gm = gear_of('melee-max')
     kpis2.append(kpi('Dual wield', f'{nm(gm["main_hand"][0])} with {nm(gm["off_hand"][0])}, Crusader on the main hand.', 'melee'))
@@ -534,9 +534,12 @@ if 'turret-max' in dps:
     pair = card('turret-max', 'weapons')[:1]
     cheap2 = gear_of('turret-cheap')['main_hand'][0] if 'turret-cheap' in dps else None
     w_turret = ul([
-        f'<b>Bloodseeker</b> (3.3 s), a free quest reward. Eaglehorn Long Bow (1.8 s) is {eag / dps["turret-max"] * 100:.1f}% ahead on '
-        f'this boss ({eag:.0f} DPS), practically the same, and Bloodseeker pulls ahead on trash you Volley. Why Bloodseeker? '
-        'beside the ranged slot has the numbers.' if eag else '<b>Bloodseeker</b>: a free quest reward.',
+        f'A slow bow by choice. Marksmanship picks among Bloodseeker, Deep Jungle Rifle and Blackcrow (3.1 to 3.3 s) and '
+        f'wears <b>{nm(gear_of("turret-max")["ranged"][0])}</b>: its 0.5% hit lets another slot trade hit for crit (Mark of '
+        f'Fordring on the neck on Max · AV). With a pet and on Beast Mastery it is <b>Bloodseeker</b>, a free quest reward.',
+        f'Eaglehorn Long Bow (1.8 s) is {eag / dps["turret-max"] * 100:.1f}% ahead on this boss ({eag:.0f} DPS on Max), '
+        'practically the same, and a slow bow pulls ahead on trash you Volley. Why not Eaglehorn? beside the ranged slot '
+        'has the numbers.' if eag else 'Eaglehorn Long Bow is about the same on this boss.',
         f'The melee weapon is only a stat stick: <b>{nm(two)}</b> on Max'
         + (f', {nm(alt2["move"]["main_hand"][0])} {-alt2["d"]:.0f} behind' if alt2 else '')
         + (f', the best pair of one-handers ({names_of(pair[0]["move"])}) {-pair[0]["d"]:.0f} behind' if pair else '')
@@ -716,7 +719,7 @@ partner and beside a partner of the other speed, and the best eight of each side
 only pays with a slow bow still makes it. The Main hand and Off hand cards run every one-hander on its own beside the
 set's other hand, so each weapon shows once. The turret sets wear a two-hander, so their one-hand lists run each one
 beside Tooth of the Matriarch and take Δ against the set; their Two-hander card runs every two-hander, all against the
-Bloodseeker set. Every row wears the set's enchant in its slot.</p>
+set. Every row wears the set's enchant in its slot.</p>
 <p>Some items have a bonus that needs a biome or a creature type: Rune of the Guard Captain in Forest/Grassland,
 Wyrmhide Spaulders against Dragonkin, Seal of the Dawn and the Argent Dawn pieces against Undead, King Mosh's Tooth
 against Beasts, and more. None of them counts on the sets' boss. Pick a Biome or a Creature type above the cards and
@@ -730,8 +733,8 @@ rank gear. Items are Horde; Alliance mirrors (Theramore for Darkspear, Cleansed 
 Guard Captain) have the same stats.</li>
 <li>Each slot's candidates were screened at 1,000 to 3,000 iterations and the best confirmed at 3,000 against the
 finished set on another seed: three per slot in the search, six per card.
-Bloodseeker is worn on every turret set by choice: Eaglehorn Long Bow is a little ahead on this boss and Bloodseeker is a
-free quest reward. Δ DPS is the confirmed gap, ± its 95% margin.</li>
+The turret sets wear a slow bow by choice: Marksmanship searches Bloodseeker, Deep Jungle Rifle and Blackcrow, MM + pet
+and Beast Mastery wear Bloodseeker (a free quest reward). Eaglehorn Long Bow is a little ahead on this boss. Δ DPS is the confirmed gap, ± its 95% margin.</li>
 <li>Set bonuses were tried as whole sets in the search, and every two-slot combination of each slot's best alternatives
 was checked at the end.</li>
 <li>The Set bonuses card swaps set pieces into each set together: the PvP set (Champion's Pursuit, the Premier Chain

@@ -324,7 +324,7 @@ NOTES = {'sets': 'Set pieces swapped in together, against the set; the rest stay
          'main_hand': 'One-handers beside the set\'s off hand', 'off_hand': 'Beside the set\'s main hand',
          'two_hand': 'With the set\'s ranged weapon',
          'finger1': 'Unique rings cannot be worn twice', 'trinket1': 'Effects the sim does not model count as their stats only'}
-# Items worn by choice where the 3 minute boss sim picks another (owner ruling, 2026-11-17): Bloodseeker on every turret
+# Items worn by choice where the 3 minute boss sim picks another (owner ruling, 2026-11-17; MM Turret below): Bloodseeker on every turret
 # set. Eaglehorn Long Bow is about 16 DPS (1.5%) ahead on the lone boss, but Bloodseeker is a free quest reward and ends within
 # 1% of it over a raid night, ahead once Volleyed trash is a third of the combat time. Keep it worn when the sets are
 # rerun: the build stops if a set's gear wears anything else there. The card shows WHY as a hover on its title.
@@ -337,11 +337,23 @@ BIS_OVERRIDE = {('turret', 'ranged'): {'item': 19107, 'label': 'Why Bloodseeker?
     "A 30 minute run of bosses, cleave and packs: within 1% either way, and ahead once Volleyed trash is a third of your "
     "combat time.",
     "Rather spend gold? Dwarven Hand Cannon was ahead of both in every mix."]}}
-# MM with a pet keeps Bloodseeker too: the ruling covers every turret set.
+# MM with a pet keeps Bloodseeker too.
 BIS_OVERRIDE[('mmpet', 'ranged')] = BIS_OVERRIDE[('turret', 'ranged')]
-# Beast Mastery turret keeps Bloodseeker too (the ruling covers every turret set); its gap was measured on its own sets.
+# MM Turret picks its bow among three slow ones (user, 2026-11-26): Bloodseeker, Deep Jungle Rifle and Blackcrow.
+BIS_OVERRIDE[('turret', 'ranged')] = {'items': {19107, 280020, 12651}, 'label': 'Why not Eaglehorn?', 'why': [
+    "Marksmanship wears a slow bow by choice: the search picks among Bloodseeker, Deep Jungle Rifle and Blackcrow "
+    "(3.1 to 3.3 s). Deep Jungle Rifle wins: its 0.5% hit lets another slot trade hit for crit.",
+    "Lone boss: {gap}, practically the same. Only long single-target fights lean toward a fast bow.",
+    "Trash you Volley: a slow bow pulls ahead, about +75 DPS on a pack of four (measured with Bloodseeker). Volley pauses "
+    "Auto Shot, so the bigger shots and Multi-Shots count for more.",
+    "Cleave: a tie while you stay on the boss, about 2% behind when you swap to kill adds.",
+    "A 30 minute run of bosses, cleave and packs: within 1% either way, and ahead once Volleyed trash is a third of your "
+    "combat time.",
+    "Rather spend gold? Dwarven Hand Cannon was ahead of both in every mix."]}
+# Beast Mastery turret keeps Bloodseeker too (the 11-17 ruling; MM Turret searches three slow bows since 11-26); its gap
+# was measured on its own sets.
 BIS_OVERRIDE[('bmturret', 'ranged')] = {'item': 19107, 'label': 'Why Bloodseeker?', 'why': [
-    "A free quest reward. Every turret set wears it.",
+    "A free quest reward, worn by choice (MM with a pet wears it too).",
     "Lone boss on Beast Mastery: {gap}.",
     "The trash, cleave and raid night comparisons were run on Marksmanship, where Bloodseeker pulls ahead on trash you "
     "Volley and ends within 1% over a night.",
@@ -449,9 +461,10 @@ for lid in IDS:
                 kept.append(row)
         rows = kept
         override = BIS_OVERRIDE.get((lid.split('-')[0], g))
-        if override and override['item'] not in {spec[0] for spec in best.values()}:
-            raise SystemExit(f"{lid} {g}: the set must wear {items[override['item']]['name']} (BIS_OVERRIDE); put it back in "
-                             f"{lid}.gear.json and rerun the card against it")
+        allowed = (override.get('items') or {override['item']}) if override else set()
+        if override and not allowed & {spec[0] for spec in best.values()}:
+            raise SystemExit(f"{lid} {g}: the set must wear {' or '.join(items[i]['name'] for i in sorted(allowed))} "
+                             f"(BIS_OVERRIDE); put it back in {lid}.gear.json and rerun the card against it")
         for spec in list(best.values()) + [v for r in rows for v in r['move'].values()]:
             used_items.add(spec[0])
             if spec[2]:
