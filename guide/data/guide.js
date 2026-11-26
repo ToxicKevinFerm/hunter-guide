@@ -41,7 +41,7 @@ window.GUIDE = {
       talents: '-00530501114-500230230050220151', pet: null, difficulty: 'Hard',
       dps: { 90: 1275.4, 180: 1253.4, 300: 1242.3 },
       sources: { auto: 264, shots: 424, melee: 494, pet: 0, other: 72 },
-      when: 'The top hunter DPS in Forever, on any boss you can stand next to. Gear a slow two-hander with a slow bow (The Blackrock Slicer with Deep Jungle Rifle or Bloodseeker).',
+      when: 'The top hunter DPS in Forever, on any boss you can stand next to. Pick the two-hander and the bow as a pair (Arcanite Reaper with Blackcrow on the Max set).',
       notes: ["Can't weave a fight? The same talents at range do 960, about what the SV Turret respec does."],
       talentValues: { 'Lethal Attacks': [56.8, 11.1], 'Improved Stings': [25.0, 8.7], 'Careful Aim': [84.2, 16.8], 'Improved Arcane Shot': [13.7, null], 'Lone Wolf': [207.5, null], 'Trueshot Aura': [19.3, null], 'Mortal Shots': [35.6, 8.9], 'Improved Tracking': [59.3, 11.8], 'Survivalist': [0, 0], 'Savage Strikes': [13.4, 6.6], 'Clever Traps': [8.8, 4.4], 'Surefooted': [40.2, 12.7], "Predator's Edge": [34.6, 7.3], 'Resourcefulness': [79.5, 3.4], 'Expose Prey': [69.3, 21.2], 'Strider Kick': [81.0, null], 'Lightning Reflexes': [79.4, 16.3], 'Lacerating Strikes': [18.7, null] } },
 
@@ -123,7 +123,7 @@ window.GUIDE = {
       'Resourcefulness': 'Not in the build, but the pick when mana is tight: 14 DPS less in a 3 minute fight with full consumables, 94 more when mana is tight (5 minutes, no mana potion or Demonic Rune, no Blessing of Wisdom). 1/1 in each does 101 more there.',
     },
     'mm-turret': {
-      'Efficiency': 'Sits at 4/5: the point went toward the Sniper Shot line. With Brilliant Mana Oil and Elixir of Greater Intellect the turret keeps its mana to about 5:30, so a point moved from Improved Stings into Efficiency loses 8 DPS at 3 minutes and 7 at 5.',
+      'Efficiency': 'Sits at 4/5: the point went toward the Sniper Shot line. With Lesser Mana Oil and Elixir of Greater Intellect the turret keeps its mana to about 5:30, so a point moved from Improved Stings into Efficiency loses 8 DPS at 3 minutes and 7 at 5.',
     },
     'bm-turret': {
       'Improved Arcane Shot': 'Worth only 4 DPS here: Summon Hawk takes the shared cooldown, and this talent doesn\'t speed up the hawk.',
@@ -187,7 +187,7 @@ window.GUIDE = {
       after: "Back to the start: you're out again before your next Auto Shot. [[Hunter's Mark]] whenever it falls off.",
       tips: [
         { text: 'A melee swing restarts your [[Auto Shot]] timer, so every weave pushes your next shot back by the time between the shot and the swing: about 1.3 s of bow time. Go in right after a shot so the swing lands as early as possible. The swing, [[Raptor Strike]], [[Mongoose Bite]] and [[Strider Kick]] are worth more than the bow time you give up.' },
-        { text: 'Each weave lasts as long as your slower weapon, so pair a slow two-hander with a slow bow: The Blackrock Slicer with Deep Jungle Rifle or Bloodseeker.' },
+        { text: 'Each weave lasts as long as your slower weapon, so pick the two-hander and the bow as a pair: Arcanite Reaper with Blackcrow on the Max set, Arcanite Reaper with Deep Jungle Rifle on the AV set, The Blackrock Slicer with Bloodseeker on Cheap.' },
         { text: 'Step out just past the dead zone. It ends at 11.67 yd, so about 12 to 13 yd is enough; every step further is walking you\'ll have to do again.' },
         { text: 'Turn off the combat setting that swaps between Auto Attack and Auto Shot when you change range: it can delay both your next swing and your next shot.' },
         { text: 'Mana is on your side: max weave hardly ever runs dry with full buffs, while normal weave runs dry around 3:45. At 5 minutes max weave is 36 ahead (1242 against 1207).' },
@@ -262,7 +262,7 @@ window.GUIDE = {
       tips: [
         { talent: 'Sniper Shot', text: 'Open with [[Sniper Shot]]: start the cast about 3.5 s before the pull so it lands as the fight starts. Worth about 6 DPS.' },
         { text: '[[Serpent Sting]] does the most damage for the time it takes of all your shots: keep it up all fight, but only recast it once it falls off.' },
-        { text: '[[Major Mana Potion]] and [[Demonic Rune]] when you run low. With full buffs, Brilliant Mana Oil and Elixir of Greater Intellect, MM turret runs out of mana around 5:30.' },
+        { text: '[[Major Mana Potion]] and [[Demonic Rune]] when you run low. With full buffs, Lesser Mana Oil and Elixir of Greater Intellect, MM turret runs out of mana around 5:30.' },
         { talent: 'Improved Tracking', text: 'Track the boss\'s creature type every pull, for Improved Tracking.' },
         { pet: true, text: 'Send the pet in at the pull and keep it alive.' },
       ],
@@ -289,7 +289,7 @@ window.GUIDE = {
       after: 'Then back to step 1. Auto Shot runs the whole time.',
       tips: [
         { text: '[[Summon Hawk]] and [[Arcane Shot]] share a cooldown. Two hawks, then one Arcane Shot: 29 DPS more than hawks only and 42 more than Arcane Shot only.' },
-        { text: '[[Bestial Wrath]], [[Rapid Fire]], your racial and [[Major Frenzy Potion]] together, from about 5 s in. Engineers: [[EZ-Thro Dynamite II]] on cooldown.' },
+        { text: '[[Bestial Wrath]], [[Rapid Fire]], your racial and [[Major Frenzy Potion]] together, from about 5 s in.' },
         { text: '[[Major Mana Potion]] and [[Demonic Rune]] when you run low.' },
       ],
     },
@@ -303,7 +303,7 @@ window.GUIDE = {
         { cast: ['Arcane Shot'], note: 'walking in' },
         { cast: ['Multi-Shot'], note: 'walking in' },
         { cast: ['Immolation Trap'], note: 'in melee' },
-        { cast: ['Racial', 'Major Frenzy Potion', 'Goblin Sapper Charge'], note: '5 s' },
+        { cast: ['Racial', 'Major Frenzy Potion'], note: '5 s' },
         { cast: ['Mongoose Bite'] },
         { cast: ['Strider Kick'] },
         { cast: ['Summon Hawk'], talent: 'Summon Hawk' },
@@ -362,7 +362,7 @@ window.GUIDE = {
     barNote: 'BM Turret: use the Turret tiers.',
     keys: {
       weave: 'Agility first: [[Elixir of the Mongoose]], [[Ground Scorpok Assay]], [[Swiftstrike Steak]], [[Juju Might]], then [[Elixir of Greater Intellect]]. Your potion is [[Major Frenzy Potion]], drunk with Rapid Fire: weave rarely runs short of mana. Put [[Elemental Sharpening Stone]] on the two-hander.',
-      turret: "Mana decides turret: [[Demonic Rune]] (+50), [[Major Mana Potion]] (+33), [[Elixir of Greater Intellect]] (+15) and [[Greater Mageblood Elixir]] (+8). Put [[Brilliant Mana Oil]] on your weapon (+6): melee items (stone, Strength, chili, Sapper Charge) do nothing at range.",
+      turret: "Mana decides turret: [[Demonic Rune]] (+50), [[Major Mana Potion]] (+33), [[Elixir of Greater Intellect]] (+15) and [[Greater Mageblood Elixir]] (+8). Put [[Lesser Mana Oil]] on your weapon (+6.8): melee items (stone, Strength, chili) do nothing at range.",
       melee: 'Take [[Flask of Natural Precision]] over Aggression, [[Elemental Sharpening Stone]] on the main hand and [[Dense Sharpening Stone]] on the off hand, [[Elixir of Greater Intellect]] for Careful Aim, and mana: [[Demonic Rune]] and [[Major Mana Potion]] on every potion cooldown, not Frenzy.',
     },
     totals: {
@@ -441,21 +441,15 @@ window.GUIDE = {
       { name: 'Greater Mageblood Elixir', item: 250341, icon: 'inv_potion_168', what: '+20 mana every 5 s', v: { weave: -0.7, turret: 7.7, melee: 6.0 },
         note: 'The sim stacks it with Mongoose; not confirmed in game.' },
       { name: 'Elemental Sharpening Stone', item: 18262, icon: 'inv_stone_02', what: '+2% crit on your melee weapon', v: { weave: 9.0, turret: 0, melee: 7.2 },
-        note: 'Melee crit only.', notes: { turret: 'Melee crit only: nothing for your bow. Take Brilliant Mana Oil.', melee: 'On the main hand. The off hand takes a Dense Sharpening Stone.' } },
+        note: 'Melee crit only.', notes: { turret: 'Melee crit only: nothing for your bow. Take Lesser Mana Oil.', melee: 'On the main hand. The off hand takes a Dense Sharpening Stone.' } },
       { name: 'Dense Sharpening Stone', item: 12404, icon: 'inv_stone_sharpeningstone_05', what: '+8 weapon damage', v: { weave: 0, turret: 0, melee: 4.1 },
         note: 'Melee off hand only.', notes: { melee: 'On the off hand: 1.6 more than an Elemental Sharpening Stone there.' } },
-      { name: 'Brilliant Mana Oil', item: 20748, icon: 'inv_potion_100', what: 'Mana every 5 s while it is on your weapon', v: { weave: 0, turret: 6.4, melee: 0 },
-        note: 'Turret only: you never swing, so the stone does nothing and the oil\'s mana counts.',
-        notes: { weave: 'Keep the stone: the oil does 7.5 less.', melee: 'Keep the stone on the main hand: the oil does 4.1 less.' } },
+      { name: 'Lesser Mana Oil', item: 20747, icon: 'inv_potion_99', what: 'Mana every 5 s while it is on your weapon', v: { weave: 0, turret: 6.8, melee: 0 },
+        note: 'Turret only: you never swing, so the stone does nothing and the oil\'s mana counts. Brilliant Mana Oil cannot be had yet.',
+        notes: { weave: 'Keep the stone.', melee: 'Keep the stone on the main hand.' } },
       { name: 'Major Frenzy Potion', item: 250943, icon: 'inv_potione_6', what: '+80 attack power, 2 min potion cooldown', v: { weave: 5.3, turret: 3.6, melee: -3.6 },
         notes: { weave: 'Drink it with Rapid Fire.', turret: 'A small gain: with the oil and the Intellect elixir, the potion cooldown is free more often.' },
         note: 'A loss: it takes the potion cooldown from Major Mana Potion, and the mana is worth more.' },
-      { name: 'Goblin Sapper Charge', item: 10646, icon: 'spell_fire_selfdestruct', what: 'Engineering: fire damage around you', v: { weave: 3.1, turret: 0, melee: 1.0 },
-        note: 'Hits only what stands next to you.', notes: { turret: 'Hits only what stands next to you: nothing from turret range.' } },
-      { name: 'Ez-Thro Dynamite II', item: 18588, icon: 'inv_misc_bomb_03', what: 'Thrown fire damage, 1 min cooldown', v: { weave: 0.6, turret: 4.9, melee: 1.1 },
-        note: 'Dense Dynamite hits harder. All bombs share a 1 minute cooldown with the Sapper Charge.',
-        alts: [{ name: 'Dense Dynamite', item: 18641, v: { weave: 2.4, turret: 3.6, melee: 2.0 } },
-          { name: 'Thorium Grenade', item: 15993, v: { weave: -4.0, turret: -5.1, melee: -2.6 } }] },
       { name: 'Scroll of Strength IV', item: 10310, icon: 'inv_scroll_02', what: '+17 Strength: melee attack power only', v: { weave: 3.6, turret: 0, melee: 3.6 },
         note: 'Juju Power (+30 Strength) takes the same slot and does more.', notes: { turret: 'Strength is melee attack power only: nothing for your bow.' },
         alts: [{ name: 'Juju Power', item: 12451, v: { weave: 2.6, turret: 0, melee: 3.0 } }] },
@@ -496,19 +490,20 @@ window.GUIDE = {
   },
 
   // The sim's own EP (its stat weights, as the site runs them, in Agility = 1) for each build on its playstyle's Max
-  // pre-raid set: WoWSims Forever master 38786d6412 with the guide's two changes, a boss with no creature type and no
+  // pre-raid set: WoWSims Forever master 4269136e8f (2026-11-26) under the BiS page's rules (no explosives, Lesser
+  // Mana Oil, Minor Speed, Sniper Scope, Improved Tracking at 0), a boss with no creature type and no
   // biome, 3 minutes, 6000 iterations on seed 7364. Hit is weighed 20 rating under the cap (SV Turret, on MM's set and
   // 30 over the cap with Surefooted, 50 under).
   stats: {
     rows: ['Agility', 'Strength', 'Intellect', 'Attack Power', 'Ranged Attack Power', 'Crit rating', 'Hit rating (under the cap)', 'Haste rating', 'MP5'],
     weights: {
-      'sv-weave': [1, 0.22, 0.44, 0.2, 0.2, 0.83, 1.43, 0.82, 0.12],
-      'sv-turret': [1, 0, 0.39, 0, 0.31, 0.73, 1.1, 0.64, 0.1],
-      'sv-melee': [1, 0.41, 0.7, 0.37, 0.15, 1, 2.48, 0.91, 0.23],
-      'sv-melee-lw': [1, 0.43, 0.56, 0.39, 0.09, 0.98, 2.15, 1.01, 0.1],
-      'mm-turret': [1, 0, 0.64, 0, 0.34, 0.87, 1.26, 0.75, 0.41],
-      'mm-pet': [1, 0, 0.46, 0, 0.34, 0.88, 1.41, 0.76, 0.1],
-      'bm-turret': [1, 0, 0.39, 0, 0.35, 0.78, 1.41, 0.64, 0.01],
+      'sv-weave': [1, 0.22, 0.44, 0.2, 0.2, 0.82, 1.37, 0.52, 0.12],
+      'sv-turret': [1, 0, 0.54, 0, 0.31, 0.74, 1.1, 0.62, 0.32],
+      'sv-melee': [1, 0.37, 0.7, 0.34, 0.15, 1.11, 2.22, 0.92, 0.26],
+      'sv-melee-lw': [1, 0.42, 0.61, 0.38, 0.1, 0.95, 2.25, 0.97, 0.28],
+      'mm-turret': [1, 0, 0.89, 0, 0.34, 0.88, 1.34, 0.66, 0.77],
+      'mm-pet': [1, 0, 0.72, 0, 0.33, 0.94, 1.43, 0.62, 0.53],
+      'bm-turret': [1, 0, 0.57, 0, 0.34, 0.94, 1.25, 0.56, 0.3],
     },
   },
 };

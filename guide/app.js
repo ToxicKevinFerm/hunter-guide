@@ -277,8 +277,8 @@ function toURL() {
   bisLinks();
 }
 // The pre-raid BiS links open that page (prebis-new/) on this build's gear: SV Turret wears the MM Turret set.
-const BIS_SET = { 'sv-turret': 'ps=turret&spec=mm', 'mm-turret': 'ps=turret&spec=mm', 'mm-pet': 'ps=turret&spec=mm',
-  'bm-turret': 'ps=turret&spec=bm', 'sv-melee': 'ps=melee', 'sv-melee-lw': 'ps=melee' };
+const BIS_SET = { 'sv-turret': 'ps=turret&spec=mm', 'mm-turret': 'ps=turret&spec=mm', 'mm-pet': 'ps=turret&spec=mmpet',
+  'bm-turret': 'ps=turret&spec=bm', 'sv-melee': 'ps=melee&spec=pet', 'sv-melee-lw': 'ps=melee&spec=lw' };
 function bisLinks() {
   const set = BIS_SET[state.build] || `ps=weave&spec=${state.rot === 'weave-max' ? 'max' : 'normal'}`;
   document.querySelectorAll('a[data-bis]').forEach(a => a.href = `../prebis-new/#${set}`);
