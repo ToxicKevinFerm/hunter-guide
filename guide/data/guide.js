@@ -1,11 +1,16 @@
 // The class guide's content: specs, playstyles, builds and talent notes.
-// DPS numbers: WoWSims Forever master 84c19d4326 (2026-11-19), each preset build
+// Build DPS (dps): the 3 minute DPS of the build's Max · AV set on the pre-raid BiS page (data.js, master 4269136e8f,
+// 2026-11-26), Improved Tracking counted (dpsTracked; BM has none). SV Turret wears the MM Turret set: scaled by MM's change.
+// 90 and 300 keep each build's 2026-11-19 ratio to its 180. Not simmed again.
+// Other DPS numbers: WoWSims Forever master 84c19d4326 (2026-11-19), each preset build
 // over the spec's defaults.siml as the site loads it: Orc, the playstyle's pre-raid BiS (Max), full raid buffs and
 // consumables, one level 63 Dragonkin boss, 12 yd, 150-350 ms reaction, 3000 iterations on seed 1.
 // talentValues: the build's DPS minus the same build without that talent ([all points, last point]), same seed.
 window.GUIDE = {
   meta: {
     simDate: '2026-11-19',
+    dpsDate: '2026-11-26',
+    dpsForever: '4269136e8f',
     forever: '84c19d4326',
     iterations: 3000,
   },
@@ -16,7 +21,7 @@ window.GUIDE = {
     { id: 'mm', name: 'Marksmanship', icon: 'ability_marksmanship', color: '#7fb4e0',
       text: 'Pure ranged, no pet (Lone Wolf). The best DPS without weaving and the easiest to play.' },
     { id: 'bm', name: 'Beast Mastery', icon: 'ability_hunter_beasttaming', color: '#a9d271',
-      text: 'A Raptor and two hawks from range. Brings a pet, gives up about 125 DPS to Marksmanship.' },
+      text: 'A Raptor and two hawks from range. Brings a pet, gives up about 40 DPS to Marksmanship.' },
   ],
 
   playstyles: {
@@ -39,7 +44,7 @@ window.GUIDE = {
   builds: [
     { id: 'sv-weave', spec: 'sv', ps: 'weave', main: true, name: 'SV Weave', sub: 'Lone Wolf, no pet',
       talents: '-00530501114-500230230050220151', pet: null, difficulty: 'Hard',
-      dps: { 90: 1275.4, 180: 1253.4, 300: 1242.3 },
+      dps: { 90: 1236.6, 180: 1215.3, 300: 1204.5 },
       sources: { auto: 264, shots: 424, melee: 494, pet: 0, other: 72 },
       when: 'The top hunter DPS in Forever, on any boss you can stand next to. Pick the two-hander and the bow as a pair (Arcanite Reaper with Blackcrow on the Max set).',
       notes: ["Can't weave a fight? The same talents at range do 960, about what the SV Turret respec does."],
@@ -47,15 +52,15 @@ window.GUIDE = {
 
     { id: 'sv-turret', spec: 'sv', ps: 'weave', psLabel: 'Turret', name: 'SV Turret', sub: 'respec for range, no pet',
       talents: '3-00510503113-52225303000021004', pet: null, difficulty: 'Easy',
-      dps: { 90: 1005.9, 180: 977.6, 300: 965.4 },
+      dps: { 90: 943.9, 180: 917.3, 300: 905.9 },
       sources: { auto: 425, shots: 534, melee: 0, pet: 0, other: 19 },
-      when: 'Survival from range, for a night of fights you can\'t melee. MM Turret does 163 more, so if you\'re turreting on purpose, play MM.',
+      when: 'Survival from range, for a night of fights you can\'t melee. MM Turret does 153 more, so if you\'re turreting on purpose, play MM.',
       notes: [],
       talentValues: { 'Deadly Aspects': [49.7, 14.8], 'Lethal Attacks': [42.0, 8.3], 'Improved Stings': [7.8, null], 'Careful Aim': [54.0, 10.8], 'Improved Arcane Shot': [35.1, 16.1], 'Lone Wolf': [161.6, null], 'Trueshot Aura': [26.4, null], 'Mortal Shots': [38.5, 12.9], 'Improved Tracking': [46.2, 9.3], 'Deflection': [0, 0], 'Entrapment': [0, 0], 'Savage Strikes': [0, 0], 'Survivalist': [0, 0], 'Improved Wing Clip': [0, 0], 'Surefooted': [0.8, 0.3], 'Resourcefulness': [3.0, -0.7], 'Expose Prey': [-0.4, null], 'Lightning Reflexes': [52.0, 12.9] } },
 
     { id: 'sv-melee', spec: 'sv', ps: 'melee', main: true, name: 'SV Melee', sub: 'Raptor + hawks',
       talents: '53200005001-005005-5002302300500221', pet: 'Raptor', difficulty: 'Medium',
-      dps: { 90: 1015.2, 180: 984.7, 300: 965.9 },
+      dps: { 90: 1062.7, 180: 1030.8, 300: 1011.1 },
       sources: { auto: 27, shots: 70, melee: 497, pet: 272, other: 118 },
       when: 'Dual wield in melee with Aspect of the Beast, a Raptor and two hawks. No weaving: you step out only for Serpent Sting, with Strider Kick speeding you up. Crusader on the main hand, and Careful Aim makes Intellect count.',
       notes: ["Mana-safe swap: Resourcefulness 2/2 for Survivalist's Discipline costs 14 DPS in a 3 minute fight with full consumables, but does 94 more when mana is tight. Hover either talent for the details."],
@@ -63,13 +68,13 @@ window.GUIDE = {
 
     { id: 'sv-melee-lw', spec: 'sv', ps: 'melee', name: 'SV Melee, Lone Wolf', sub: 'no pet',
       talents: '5-005315001-500230230050022151', pet: null, difficulty: 'Medium', valuesFrom: 'sv-melee',
-      dps: { 90: 974.7, 180: 955.3, 300: 942.0 },
-      when: 'No pet to keep alive: fights where the pet dies to cleave or AoE, or if you don\'t want one. 29 less on a 3 minute boss, 24 less at 5 minutes.',
+      dps: { 90: 991.1, 180: 971.4, 300: 957.9 },
+      when: 'No pet to keep alive: fights where the pet dies to cleave or AoE, or if you don\'t want one. 59 less on a 3 minute boss, 53 less at 5 minutes.',
       notes: [] },
 
     { id: 'mm-turret', spec: 'mm', ps: 'turret', main: true, name: 'MM Turret', sub: 'Sniper Shot, no pet',
       talents: '5-0053452511522051-5', pet: null, difficulty: 'Easy',
-      dps: { 90: 1178.3, 180: 1140.5, 300: 1131.8 },
+      dps: { 90: 1105.7, 180: 1070.2, 300: 1062.0 },
       sources: { auto: 450, shots: 671, melee: 0, pet: 0, other: 20 },
       when: 'Stand at range and shoot. The best DPS without weaving and the easiest build to play. Deep Jungle Rifle, a slow gun practically the same as Eaglehorn Long Bow.',
       notes: ['Sniper Shot goes last in the priority and once before the pull. Efficiency stays at 4/5 to afford it.'],
@@ -78,13 +83,13 @@ window.GUIDE = {
 
     { id: 'mm-pet', spec: 'mm', ps: 'turret', name: 'MM with a pet', sub: 'Raptor, no Lone Wolf',
       talents: '5-0053552501522051-5', pet: 'Raptor', difficulty: 'Easy', valuesFrom: 'mm-turret',
-      dps: { 90: 1101.2, 180: 1065.4, 300: 1060.2 },
-      when: 'When you want a pet out anyway: world content, adds to tank, or a raid that wants one. Costs 75 on a raid boss. The Lone Wolf point goes into Efficiency.',
+      dps: { 90: 1065.9, 180: 1031.2, 300: 1026.2 },
+      when: 'When you want a pet out anyway: world content, adds to tank, or a raid that wants one. Costs 39 on a raid boss. The Lone Wolf point goes into Efficiency.',
       notes: [] },
 
     { id: 'bm-turret', spec: 'bm', ps: 'turret', main: true, name: 'BM Turret', sub: 'Raptor + hawks',
       talents: '5320001505101251-00530502014', pet: 'Raptor', difficulty: 'Medium',
-      dps: { 90: 1043.0, 180: 1013.9, 300: 998.7 },
+      dps: { 90: 1059.5, 180: 1029.9, 300: 1014.5 },
       sources: { auto: 345, shots: 304, melee: 0, pet: 350, other: 15 },
       when: 'A Raptor and two hawks from range. Summon Hawk takes Arcane Shot\'s place (they share a cooldown). Raptor is the best pet family in the sim.',
       notes: [],
@@ -94,7 +99,7 @@ window.GUIDE = {
   // Rows of the "Which spec?" table that are not builds of their own.
   extraRows: [
     { after: 'sv-weave', name: 'SV Weave, normal weave rotation', sub: 'same talents, simpler rotation', build: 'sv-weave', difficulty: 'Medium',
-      dps: { 90: 1263.9, 180: 1238.0, 300: 1206.8 } },
+      dps: { 90: 1216.5, 180: 1191.6, 300: 1161.6 } },
   ],
 
   // Notes on the talents that are a decision or have a practical catch. Not a tooltip: the game text is shown above
@@ -152,7 +157,7 @@ window.GUIDE = {
   rotations: {
     'weave-max': {
       apl: 'default.apl.siml',
-      variant: { name: 'Max weave', difficulty: 'Hard', dps: { 90: 1275.4, 180: 1253.4, 300: 1242.3 },
+      variant: { name: 'Max weave', difficulty: 'Hard', dps: { 90: 1236.6, 180: 1215.3, 300: 1204.5 },
         text: 'Walk in after every Auto Shot, swing, walk straight back out. The most damage, and it hardly ever runs out of mana.' },
       opener: [
         { cast: ["Hunter's Mark"], note: 'before the pull' },
@@ -196,7 +201,7 @@ window.GUIDE = {
     },
     'weave-normal': {
       apl: 'normal_weave.apl.siml',
-      variant: { name: 'Normal weave', difficulty: 'Medium', dps: { 90: 1263.9, 180: 1238.0, 300: 1206.8 },
+      variant: { name: 'Normal weave', difficulty: 'Medium', dps: { 90: 1216.5, 180: 1191.6, 300: 1161.6 },
         text: 'Shots first. Walk in only while your shots are cooling, stay for the melee cooldowns, then walk out. Calmer, but it runs out of mana on long fights.' },
       opener: [
         { cast: ["Hunter's Mark"], note: 'before the pull' },

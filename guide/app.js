@@ -237,7 +237,8 @@ function openInfo(kind) {
       <p class="small">Rather spend gold? Dwarven Hand Cannon was ahead of both in every 30 minute run. Weaving is the other way round: your swing restarts Auto Shot, so a slow two-hander wants a slow bow.</p>`;
   } else if (kind === 'method') {
     title = 'How we tested';
-    body = `<p>Every number is a WoWSims Forever sim (${G.meta.simDate}, ${G.meta.iterations} iterations): the sim's preset for each build, an Orc in the playstyle's best pre-raid gear, full raid buffs and consumables, a level 63 Dragonkin boss, a 3 minute fight.</p>
+    body = `<p>The build ranking is each build's Max · AV set from the <a href="../prebis-new/">pre-raid best in slot</a> page (${G.meta.dpsDate}, master ${G.meta.dpsForever}) in a 3 minute fight, Improved Tracking counted. SV Turret wears the MM Turret set. The 1.5 and 5 minute numbers keep each build's ${G.meta.simDate} ratio to its 3 minute number.</p>
+      <p>Every other number is a WoWSims Forever sim (${G.meta.simDate}, ${G.meta.iterations} iterations): the sim's preset for each build, an Orc in the playstyle's best pre-raid gear, full raid buffs and consumables, a level 63 Dragonkin boss, a 3 minute fight.</p>
       <p>A talent's, consumable's or buff's worth is the build's DPS minus the same build without it. Races, consumables and buffs use Kings as the only blessing, as on Forever.</p>
       <h4>Least certain</h4><ul class="plain"><li><b>Pets.</b> The sim undercounts pet focus, so BM and SV Melee may be a little low.</li>
       <li><b>Target type.</b> Improved Tracking counts against the Dragonkin boss used here; against an untracked type it's worth nothing.</li></ul>
@@ -368,7 +369,7 @@ const MACROS = [
 $('macros').innerHTML = MACROS.map(([n, d, m], i) => `<div class="card macro"><div class="macro-h"><b>${esc(n)}</b><button class="btn sm" data-macro="${i}">Copy</button></div>
   <span class="small">${esc(d)}</span><pre><code>${esc(m)}</code></pre></div>`).join('');
 
-const SIM = new Date(G.meta.simDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const SIM = new Date(G.meta.dpsDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 $('simdate').textContent = `DPS for a fight this long · simmed ${SIM}`;
 fromURL();
 renderAll();
