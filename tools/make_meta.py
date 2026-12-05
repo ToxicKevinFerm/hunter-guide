@@ -228,7 +228,7 @@ if ep:
                + '</tbody></table>')
 
 # The sims' master and date, for the Method and the footer.
-MASTER, DATE = '554a347eca', '2026-12-05'
+MASTER, DATE = '67cdbdea0d', '2026-12-05'
 # --- 2026-11-26: the How to gear and Method prose, its numbers read from the runs. ---
 def gear_of(lid):
     return json.load(open(os.path.join(R, f'{lid}.gear.json')))
@@ -708,7 +708,8 @@ gap = {ps: dps[f"{ps}-max"] - dps[f"{ps}-max-av"] for ps in PREFIXES if f"{ps}-m
 food_txt = (f", Swiftstrike Steak (it beats Grilled Squid on every build, by {span(FOOD.values())} DPS)" if FOOD else ', Swiftstrike Steak')
 method = f"""
 <h2>How these were found</h2>
-<p>Every number comes from WoWSims Forever (master {MASTER}, {DATE}): a 180 s fight against one level 63 boss with no
+<p>Every number comes from WoWSims Forever ({DATE}; each set's DPS on master {MASTER}, after Arcane Shot's attack power
+share fell to 10.5%; the cards' gaps on master 554a347eca, just before): a 180 s fight against one level 63 boss with no
 creature type (None in the sim) and no biome, so no bonus that needs a biome or a creature type counts; an Orc hunter
 with the full raid buffs and Ribbly's Quiver (14% ranged haste); the consumables of the sim's hunter presets, which
 carry only what players can get (Minor Mana Oil on the turret builds, Dense Sharpening Stone on weave and melee weapons,

@@ -1,5 +1,5 @@
 // The class guide's content: specs, playstyles, builds and talent notes.
-// Build DPS (dps): the 3 minute DPS of the build's Max · AV set on the pre-raid BiS page (data.js, master 554a347eca,
+// Build DPS (dps): the 3 minute DPS of the build's Max · AV set on the pre-raid BiS page (data.js, master 67cdbdea0d,
 // 2026-12-05), Improved Tracking counted (dpsTracked; BM has none). SV Turret wears the MM Turret set: scaled by MM's change.
 // 90 and 300 keep each build's 2026-11-19 ratio to its 180. Not simmed again.
 // Other DPS numbers: WoWSims Forever master 84c19d4326 (2026-11-19), each preset build
@@ -10,7 +10,7 @@ window.GUIDE = {
   meta: {
     simDate: '2026-11-19',
     dpsDate: '2026-12-05',
-    dpsForever: '554a347eca',
+    dpsForever: '67cdbdea0d',
     forever: '84c19d4326',
     iterations: 3000,
   },
@@ -21,7 +21,7 @@ window.GUIDE = {
     { id: 'mm', name: 'Marksmanship', icon: 'ability_marksmanship', color: '#7fb4e0',
       text: 'Pure ranged, with a Raptor out or none (Lone Wolf). The best DPS without weaving and the easiest to play.' },
     { id: 'bm', name: 'Beast Mastery', icon: 'ability_hunter_beasttaming', color: '#a9d271',
-      text: 'A Cat and two hawks from range. Brings a pet, gives up about 31 DPS to Marksmanship.' },
+      text: 'A Cat and two hawks from range. Brings a pet, gives up about 6 DPS to Marksmanship.' },
   ],
 
   playstyles: {
@@ -44,7 +44,7 @@ window.GUIDE = {
   builds: [
     { id: 'sv-weave', spec: 'sv', ps: 'weave', main: true, name: 'SV Weave', sub: 'Lone Wolf, no pet',
       talents: '-00530501114-500230230050221051', pet: null, difficulty: 'Hard',
-      dps: { 90: 1093.3, 180: 1074.5, 300: 1065.0 },
+      dps: { 90: 1067.3, 180: 1048.9, 300: 1039.6 },
       sources: { auto: 264, shots: 424, melee: 494, pet: 0, other: 72 },
       when: 'The top hunter DPS in Forever, on any boss you can stand next to. Pick the two-hander and the bow as a pair (Arcanite Reaper with Blackcrow on the Max set).',
       notes: ["Can't weave a fight? The same talents at range do 960, about what the SV Turret respec does."],
@@ -52,15 +52,15 @@ window.GUIDE = {
 
     { id: 'sv-turret', spec: 'sv', ps: 'weave', psLabel: 'Turret', name: 'SV Turret', sub: 'respec for range, no pet',
       talents: '3-00510503113-52225303000021004', pet: null, difficulty: 'Easy',
-      dps: { 90: 858.4, 180: 834.2, 300: 823.9 },
+      dps: { 90: 826.1, 180: 802.8, 300: 792.8 },
       sources: { auto: 425, shots: 534, melee: 0, pet: 0, other: 19 },
-      when: 'Survival from range, for a night of fights you can\'t melee. MM Turret does 139 more, so if you\'re turreting on purpose, play MM.',
+      when: 'Survival from range, for a night of fights you can\'t melee. MM Turret does 134 more, so if you\'re turreting on purpose, play MM.',
       notes: [],
       talentValues: { 'Deadly Aspects': [49.7, 14.8], 'Lethal Attacks': [42.0, 8.3], 'Improved Stings': [7.8, null], 'Careful Aim': [54.0, 10.8], 'Improved Arcane Shot': [35.1, 16.1], 'Lone Wolf': [161.6, null], 'Trueshot Aura': [26.4, null], 'Mortal Shots': [38.5, 12.9], 'Improved Tracking': [46.2, 9.3], 'Deflection': [0, 0], 'Entrapment': [0, 0], 'Savage Strikes': [0, 0], 'Survivalist': [0, 0], 'Improved Wing Clip': [0, 0], 'Surefooted': [0.8, 0.3], 'Resourcefulness': [3.0, -0.7], 'Expose Prey': [-0.4, null], 'Lightning Reflexes': [52.0, 12.9] } },
 
     { id: 'sv-melee', spec: 'sv', ps: 'melee', main: true, name: 'SV Melee', sub: 'Raptor + hawks',
       talents: '53200005001-005005-5002302300500221', pet: 'Raptor', difficulty: 'Medium',
-      dps: { 90: 1025.7, 180: 994.9, 300: 975.9 },
+      dps: { 90: 1024.1, 180: 993.4, 300: 974.4 },
       sources: { auto: 27, shots: 70, melee: 497, pet: 272, other: 118 },
       when: 'Dual wield in melee with Aspect of the Beast, a Raptor and two hawks. No weaving: you step out only for Serpent Sting, with Strider Kick speeding you up. Crusader on the main hand, and Careful Aim makes Intellect count.',
       notes: ["Mana-safe swap: Resourcefulness 2/2 for Survivalist's Discipline costs 14 DPS in a 3 minute fight with full consumables, but does 94 more when mana is tight. Hover either talent for the details."],
@@ -68,13 +68,13 @@ window.GUIDE = {
 
     { id: 'sv-melee-lw', spec: 'sv', ps: 'melee', name: 'SV Melee, Lone Wolf', sub: 'no pet',
       talents: '5-005315001-500230230050022151', pet: null, difficulty: 'Medium', valuesFrom: 'sv-melee',
-      dps: { 90: 937.7, 180: 919.1, 300: 906.3 },
+      dps: { 90: 936.0, 180: 917.4, 300: 904.7 },
       when: 'No pet to keep alive: fights where the pet dies to cleave or AoE, or if you don\'t want one. 59 less on a 3 minute boss, 53 less at 5 minutes.',
       notes: [] },
 
     { id: 'mm-turret', spec: 'mm', ps: 'turret', main: true, name: 'MM Turret', sub: 'Sniper Shot, no pet',
       talents: '5-0053452511522051-5', pet: null, difficulty: 'Easy',
-      dps: { 90: 1005.6, 180: 973.3, 300: 965.8 },
+      dps: { 90: 967.7, 180: 936.6, 300: 929.4 },
       sources: { auto: 450, shots: 671, melee: 0, pet: 0, other: 20 },
       when: 'Stand at range and shoot, no pet. The easiest build to play; since the 12-04 hotfix MM with a pet does more. Deep Jungle Rifle, a slow gun practically the same as Eaglehorn Long Bow.',
       notes: ['Sniper Shot goes last in the priority and once before the pull. Efficiency stays at 4/5 to afford it.'],
@@ -83,13 +83,13 @@ window.GUIDE = {
 
     { id: 'mm-pet', spec: 'mm', ps: 'turret', name: 'MM with a pet', sub: 'Raptor, no Lone Wolf',
       talents: '502-0053552501520051-5', pet: 'Raptor', difficulty: 'Easy', valuesFrom: 'mm-turret',
-      dps: { 90: 1031.0, 180: 997.4, 300: 992.6 },
-      when: 'When you want a pet out anyway: world content, adds to tank, or a raid that wants one. Does 24 more than Lone Wolf on a raid boss. The Lone Wolf point goes into Efficiency, Barrage’s two into Focused Fire.',
+      dps: { 90: 999.3, 180: 966.7, 300: 962.0 },
+      when: 'When you want a pet out anyway: world content, adds to tank, or a raid that wants one. Does 30 more than Lone Wolf on a raid boss. The Lone Wolf point goes into Efficiency, Barrage’s two into Focused Fire.',
       notes: [] },
 
     { id: 'bm-turret', spec: 'bm', ps: 'turret', main: true, name: 'BM Turret', sub: 'Cat + hawks',
       talents: '5320001505101251-00530502014', pet: 'Cat', difficulty: 'Medium',
-      dps: { 90: 994.3, 180: 966.5, 300: 952.0 },
+      dps: { 90: 988.0, 180: 960.4, 300: 946.0 },
       sources: { auto: 345, shots: 304, melee: 0, pet: 350, other: 15 },
       when: 'A Cat with Faster Attack II and two hawks from range. Summon Hawk takes Arcane Shot\'s place (they share a cooldown). The sim\'s BM preset took the Cat over the Raptor after the 12-04 hotfix.',
       notes: [],
@@ -99,7 +99,7 @@ window.GUIDE = {
   // Rows of the "Which spec?" table that are not builds of their own.
   extraRows: [
     { after: 'sv-weave', name: 'SV Weave, normal weave rotation', sub: 'same talents, simpler rotation', build: 'sv-weave', difficulty: 'Medium',
-      dps: { 90: 1090.7, 180: 1068.4, 300: 1041.5 } },
+      dps: { 90: 1065.3, 180: 1043.5, 300: 1017.2 } },
   ],
 
   // Notes on the talents that are a decision or have a practical catch. Not a tooltip: the game text is shown above
@@ -158,7 +158,7 @@ window.GUIDE = {
   rotations: {
     'weave-max': {
       apl: 'default.apl.siml',
-      variant: { name: 'Max weave', difficulty: 'Hard', dps: { 90: 1093.3, 180: 1074.5, 300: 1065.0 },
+      variant: { name: 'Max weave', difficulty: 'Hard', dps: { 90: 1067.3, 180: 1048.9, 300: 1039.6 },
         text: 'Walk in after every Auto Shot, swing, walk straight back out. The most damage, and it hardly ever runs out of mana.' },
       opener: [
         { cast: ["Hunter's Mark"], note: 'before the pull' },
@@ -196,13 +196,13 @@ window.GUIDE = {
         { text: 'Each weave lasts as long as your slower weapon, so pick the two-hander and the bow as a pair: Arcanite Reaper with Blackcrow on the Max set, Arcanite Reaper with Deep Jungle Rifle on the AV set, The Blackrock Slicer with Bloodseeker on Cheap.' },
         { text: 'Step out just past the dead zone. It ends at 11.67 yd, so about 12 to 13 yd is enough; every step further is walking you\'ll have to do again.' },
         { text: 'Turn off the combat setting that swaps between Auto Attack and Auto Shot when you change range: it can delay both your next swing and your next shot.' },
-        { text: 'Mana is on your side: max weave hardly ever runs dry with full buffs, while normal weave runs dry around 3:30. At 5 minutes max weave is 24 ahead (1065 against 1042).' },
+        { text: 'Mana is on your side: max weave hardly ever runs dry with full buffs, while normal weave runs dry around 3:30. At 5 minutes max weave is 22 ahead (1040 against 1017).' },
         { text: 'Your reactions set the pace. The sim plays with 150 to 350 ms; SV Weave stayed ahead of MM Turret up to about 0.66 s reactions (2026-11-03).' },
       ],
     },
     'weave-normal': {
       apl: 'normal_weave.apl.siml',
-      variant: { name: 'Normal weave', difficulty: 'Medium', dps: { 90: 1090.7, 180: 1068.4, 300: 1041.5 },
+      variant: { name: 'Normal weave', difficulty: 'Medium', dps: { 90: 1065.3, 180: 1043.5, 300: 1017.2 },
         text: 'Shots first. Walk in only while your shots are cooling, stay for the melee cooldowns, then walk out. Calmer, but it runs out of mana on long fights.' },
       opener: [
         { cast: ["Hunter's Mark"], note: 'before the pull' },
@@ -237,7 +237,7 @@ window.GUIDE = {
       tips: [
         { text: 'The difference from max weave: you don\'t go in on every shot. Your shots come first, and you go in to spend your melee cooldowns, then stay at range until they\'re back.' },
         { text: 'Two or more targets: [[Multi-Shot]] in place of [[Aimed Shot]], and [[Explosive Trap]] at your feet while you\'re in melee. Five or more: [[Volley]]. [[Serpent Sting]] up to three targets while you\'re above half mana.' },
-        { text: '6 DPS behind max weave in a 3 minute fight, but it runs out of mana around 3:30: 24 behind at 5 minutes. Fine for short fights, or while max weave\'s pace is too much.' },
+        { text: '5 DPS behind max weave in a 3 minute fight, but it runs out of mana around 3:30: 22 behind at 5 minutes. Fine for short fights, or while max weave\'s pace is too much.' },
         { text: 'Dual wielding? Play this one: staying in melee gives the off hand time to swing. Two one-handers do 59 more here than with max weave, but a two-hander with max weave is still 68 higher.' },
         { text: 'Step out just past the dead zone. It ends at 11.67 yd, so about 12 to 13 yd is enough; every step further is walking you\'ll have to do again.' },
         { text: 'Turn off the combat setting that swaps between Auto Attack and Auto Shot when you change range: it can delay both your next swing and your next shot.' },
