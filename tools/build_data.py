@@ -140,12 +140,12 @@ def sources(it):
                 out.append(f"Drop: {who.strip()}{where}" if who.strip() else f"Drop{where}")
                 kinds.add('dungeon' if zid in DUNGEONS else 'world')
         elif k == 'quest':
-            if v.get('faction') == 1 and v.get('id') not in BOTH_FACTIONS_QUESTS:
+            if v.get('faction') == 1 and v.get('id') not in BOTH_FACTIONS_QUESTS and side_of(it) != 1:
                 continue
             out.append(f"Quest: {v.get('name')}")
             kinds.add('bg' if any(q in v.get('name', '') for q in BG_QUESTS) else 'quest')
         elif k == 'soldBy':
-            if v.get('faction') == 1:
+            if v.get('faction') == 1 and side_of(it) != 1:
                 continue
             out.append(f"Vendor: {v.get('npcName')}" + (f" ({zones[v['zoneId']]})" if v.get('zoneId') in zones else ''))
             kinds.add('bg' if v.get('npcName') in BG_VENDORS else 'vendor')
@@ -169,6 +169,9 @@ def sources(it):
             out, kinds = ['World drop (Auction House)'], {'world'}
         else:
             out, kinds = ['New Forever item: no source in the game files yet'], {'unknown'}
+    # An Alliance-only item with no Horde copy (a card's Alliance best row, ally_merge.py) says so before its source.
+    if side_of(it) == 1:
+        out = ['Alliance only · ' + (out[0] if out else 'no source in the game files')] + out[1:]
     return out[:4], sorted(kinds)
 
 

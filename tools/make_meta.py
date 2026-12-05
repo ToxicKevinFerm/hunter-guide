@@ -132,10 +132,10 @@ playstyles = [
                {'id': 'mmpet', 'short': 'MM + pet', 'name': 'Marksmanship with a Raptor out', 'title': 'Turret · MM + pet',
                 'prefix': 'mmpet',
                 'blurb': 'Marksmanship from range with a Raptor out instead of Lone Wolf: the Lone Wolf point goes into '
-                         'Efficiency. For when you want a pet anyway. The two-hander is only a stat stick and Bloodseeker is '
+                         'Efficiency and Barrage\'s two into Focused Fire. For when you want a pet anyway. The two-hander is only a stat stick and Bloodseeker is '
                          'the bow.'},
                {'id': 'bm', 'short': 'BM', 'name': 'Beast Mastery', 'title': 'Turret · BM', 'prefix': 'bmturret',
-                'blurb': 'Beast Mastery from range with a Raptor and Summon Hawk (Turret (Hawks) rotation). The two-hander '
+                'blurb': 'Beast Mastery from range with a Cat (Faster Attack II) and Summon Hawk (Turret (Hawks) rotation). The two-hander '
                          'is only a stat stick and Bloodseeker is the bow.'}]},
     {'id': 'melee', 'short': 'Melee', 'name': 'Survival Melee',
      'blurb': 'Dual wield in melee with hawks (Beast Mastery 16 / Survival 31). Crusader on the main hand; run out for '
@@ -169,10 +169,15 @@ if 'bmturret-max-av' in dps and 'turret-max-av' in dps and os.path.exists(os.pat
     bm_swaps = f"{swaps('max-av')} on Max; {swaps('cheap')} on Cheap"
     # The best Beastmaster four-piece on the BM turret AV set at each length (bm/long.py, not a toggle: it never gains).
     bm_long = {x['t']: x['d'] for x in json.load(open(os.path.join(R, 'bm', 'bmturret-max-av.long.draft.json')))['at']}
+    _tl = sorted([('Beast Mastery', 'bmturret-max-av'), ('Marksmanship with a pet', 'mmpet-max-av'),
+                  ('Marksmanship with Lone Wolf', 'turret-max-av')], key=lambda x: -dps.get(x[1], 0))
+    _trk = [TRACK[l]['d'] for l in ('turret-max-av', 'mmpet-max-av') if l in TRACK]
+    turret_order = (', '.join(f"{n} {dps[l]:.0f}" for n, l in _tl if l in dps)
+                    + (f". Improved Tracking adds {min(_trk):.0f} to {max(_trk):.0f} to the two Marksmanship builds on a boss you "
+                       f"track; Beast Mastery does not take it" if _trk else ''))
     bm_html = (f"""<h3>Turret: Marksmanship or Beast Mastery</h3>
-<p>Turret comes in two specs, each with its own sets: pick MM or BM under Spec. Marksmanship is the stronger turret,
-{dps['turret-max-av'] - dps['bmturret-max-av']:.0f} DPS ahead on the AV set ({dps['turret-max-av']:.0f} against {dps['bmturret-max-av']:.0f}).
-Beast Mastery plays the Turret (Hawks) rotation with a Raptor. Its sets were searched on its own build, with every
+<p>Turret comes in three specs, each with its own sets: pick one under Spec. On the AV set and this boss: {turret_order}.
+Beast Mastery plays the Turret (Hawks) rotation with a Cat (Faster Attack II). Its sets were searched on its own build, with every
 Beastmaster Armor combination in the pool, and differ from the Marksmanship ones in a few slots: {bm_swaps}. Four
 Beastmaster pieces never pay on Beast Mastery, whose turret does not run dry: the best four-piece is still
 {-bm_long['3 min']:.0f} behind at 3 minutes, {-bm_long['4 min']:.0f} at 4 and {-bm_long['5 min']:.0f} at 5 (Max · AV).</p>""")
@@ -223,7 +228,7 @@ if ep:
                + '</tbody></table>')
 
 # The sims' master and date, for the Method and the footer.
-MASTER, DATE = '4269136e8f', '2026-11-26'
+MASTER, DATE = '554a347eca', '2026-12-05'
 # --- 2026-11-26: the How to gear and Method prose, its numbers read from the runs. ---
 def gear_of(lid):
     return json.load(open(os.path.join(R, f'{lid}.gear.json')))
@@ -575,7 +580,11 @@ if spec_table('turret'):
                 names = [nm(b[s][0]) for s in b if b[s] and b[s][0] and b[s][0] != (a.get(s) or [0])[0]]
                 diffs.append(f"{PS_LBL[p]}, {'Max · AV' if t == 'max-av' else 'Cheap'}: {listing(names) or 'the same set as MM'}")
     s_turret = (spec_table('turret') + ul([
-        'BM turret now leads: hawks take the owner\'s whole crit (WoWSims, 2026-11-26).' if dps.get('bmturret-max-av', 0) > dps.get('turret-max-av', 1e9) else '',
+        (f"BM turret leads on this boss since the 2026-12-04 hotfix: {dps['bmturret-max-av']:.0f} against "
+         f"{dps['mmpet-max-av']:.0f} for MM with a pet (Max · AV). Improved Tracking puts MM with a pet back ahead on a boss you track.")
+        if dps.get('bmturret-max-av', 0) > dps.get('mmpet-max-av', 1e9) else '',
+        (f"MM with a pet trades Lone Wolf for a Raptor and does {dps['mmpet-max-av'] - dps['turret-max-av']:.0f} more since the "
+         f"2026-12-04 hotfix (Max · AV).") if dps.get('mmpet-max-av', 0) > dps.get('turret-max-av', 1e9) else
         'MM with a pet trades Lone Wolf for a Raptor: for when you want a pet out anyway.'])
         + '<p>Where the sets differ from MM:</p>' + ul(diffs))
 s_melee = ''
@@ -701,18 +710,21 @@ method = f"""
 <h2>How these were found</h2>
 <p>Every number comes from WoWSims Forever (master {MASTER}, {DATE}): a 180 s fight against one level 63 boss with no
 creature type (None in the sim) and no biome, so no bonus that needs a biome or a creature type counts; an Orc hunter
-with the full raid buffs and Ribbly's Quiver (14% ranged haste; the cards' gaps were run with a 15% quiver and hold); the consumables of the sim's hunter presets with no explosives (no Goblin Sapper Charge or
-Ez-Thro Dynamite II), Lesser Mana Oil on the turret builds (Brilliant Mana Oil cannot be had yet), the Elixir of Greater
+with the full raid buffs and Ribbly's Quiver (14% ranged haste); the consumables of the sim's hunter presets, which
+carry only what players can get (Minor Mana Oil on the turret builds, Dense Sharpening Stone on weave and melee weapons,
+Elixir of Greater Strength), with no explosives (no Goblin Sapper Charge or Ez-Thro Dynamite II) and the Elixir of Greater
 Intellect in every build{food_txt}; and a 150–350 ms reaction time. Improved Tracking is never counted: the sims run
 it at 0 points, while the talent trees show it, since you take it in game (on this boss it does nothing either way).
-Each loadout uses the sim's preset build and rotation for its playstyle: SV Weave for weave, MM or BM for turret, SV
-Melee for melee. MM with a pet is the MM build with the Lone Wolf point in Efficiency and a Raptor out; Lone Wolf melee
-is Beast Mastery 5 / Marksmanship 15 / Survival 31 with no pet. The pets are Raptors: a Cat with Faster Attack, which
-the sim now gives only to Cats, ties within 3 DPS. The long fight sets were searched at 240 s and compared with the
+Each loadout uses the sim's preset build and rotation for its playstyle, as the 2026-12-04 hotfix left them: SV Weave
+for weave, MM (with a Raptor) for MM with a pet, BM (with a Cat and Faster Attack II) for BM turret, SV Melee (with a
+Raptor) for melee. MM Turret is the MM rotation on the Lone Wolf tree; Lone Wolf melee is Beast Mastery 5 /
+Marksmanship 15 / Survival 31 with no pet. The long fight sets were searched at 240 s and compared with the
 3 minute set at 180, 240 and 300 s.</p>
-<p>Every set was searched again and every card run again on {DATE} on that master, from the 2026-11-20 sets (MM with a
-pet from the MM sets, Lone Wolf melee from the pet melee sets): each slot's candidates against the set, a swap kept only
-when it gains more than its margin, until nothing moves, then every two-slot combination of each slot's three best.
+<p>The sets were searched on 2026-11-26 (master 4269136e8f), and MM with a pet's again on {DATE}, which kept all three:
+each slot's candidates against the set, a swap kept only when it gains more than its margin, until nothing moves, then
+every two-slot combination of each slot's three best. Every card was run again on {DATE} against the sets as they
+stand. The melee sets wore Highborne Research Tablet, which the item data now gives as an Alliance quest reward: each
+took the best trinket of its own card in its place.
 Each set's cards share one run against the finished set, so every gap on a page is against the same base. Weapon pairs
 come from a screen: each two-hander and each bow (each main hand and each off hand on melee) is run beside the set's own
 partner and beside a partner of the other speed, and the best eight of each side are paired, so a slow two-hander that
@@ -730,9 +742,12 @@ condition the other way round under its source.</p>
 <ul>
 <li>Every Phase 1 item a hunter can wear was a candidate, except raid loot, raid reputation (The Watchers) and honor
 rank gear. Items are Horde; Alliance mirrors (Theramore for Darkspear, Cleansed Vilebranch Medallion for Rune of the
-Guard Captain) have the same stats.</li>
-<li>Each slot's candidates were screened at 1,000 to 3,000 iterations and the best confirmed at 3,000 against the
-finished set on another seed: three per slot in the search, six per card.
+Guard Captain) have the same stats. Alliance-only items with no Horde copy were run against every set as well: where
+one beats the Horde pick, its card lists it above the set, marked Alliance only (Highborne Research Tablet on the
+melee sets).</li>
+<li>Each card is one ranking on the sim's precision engine (Target ± 0.3%): every candidate runs at the same seeds,
+one that cannot reach the six shown leaves early, and the six run on until each one's DPS is within ±0.3% and their
+order is settled or measured to that margin.
 The turret sets wear a slow bow by choice: Marksmanship searches Bloodseeker, Deep Jungle Rifle and Blackcrow, MM + pet
 and Beast Mastery wear Bloodseeker (a free quest reward). Eaglehorn Long Bow is a little ahead on this boss. Δ DPS is the confirmed gap, ± its 95% margin.</li>
 <li>Set bonuses were tried as whole sets in the search, and every two-slot combination of each slot's best alternatives
