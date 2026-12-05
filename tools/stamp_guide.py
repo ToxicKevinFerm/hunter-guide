@@ -1,11 +1,11 @@
-"""Stamps the script and stylesheet links of guide/index.html and prebis-new/index.html with a hash of each file
+"""Stamps the script and stylesheet links of guide/index.html, prebis-new/index.html and toplist/index.html with a hash of each file
 (?v=<hash>), so a browser never runs a cached copy after an edit. Run after changing anything under guide/, weave/,
-prebis-new/ or data.js."""
+prebis-new/, toplist/ or data.js."""
 import hashlib, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-for name in ('guide', 'prebis-new'):
+for name in ('guide', 'prebis-new', 'toplist'):
     folder = ROOT / name
     page = folder / 'index.html'
     if not page.exists():

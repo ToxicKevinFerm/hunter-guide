@@ -1,0 +1,36 @@
+/* Toplist: the pre-raid BiS page's tokens and table (../prebis-new/style.css), one ranked table with a DPS bar. */
+.toplinks { display: flex; gap: 18px; }
+.toplinks a { white-space: nowrap; }
+main.wrap { padding-top: 20px; padding-bottom: 48px; }
+.bar [hidden] { display: none; }
+.bt.tl col.w-n { width: 44px; }
+.bt.tl col.w-set { width: 34%; }
+.bt.tl col.w-dps, .bt.tl col.w-score { width: 112px; }
+.bt.tl col.w-gap { width: 76px; }
+.bt.tl col.w-run { width: 64px; }
+.bt.tl col.w-total { width: 104px; }
+.bt.tl col.w-firsts { width: 64px; }
+.bt.tl td { padding-top: 9px; padding-bottom: 9px; }
+.bt.tl .c-n { color: var(--dim); font-variant-numeric: tabular-nums; }
+.bt.tl td.c-set a { color: var(--text); font-weight: 600; }
+.bt.tl td.c-set a:hover { color: var(--amber); }
+.bt.tl td.c-set small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.bt.tl .c-gap { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bt.tl .c-run { text-align: right; }
+.bt.tl td.c-run a { font-size: 14px; font-weight: 600; white-space: nowrap; }
+/* The DPS bar: the set's DPS (or score) against the top row's, from zero. Green is the guide's DPS colour. */
+.dbar { display: block; height: 10px; border-radius: 5px; background: var(--surface-2, #23272e); overflow: hidden; }
+.dbar i { display: block; height: 100%; border-radius: 5px; background: var(--green); opacity: .55; }
+.bt.tl tr.best .dbar i { opacity: .9; }
+.dbar.under { display: none; margin-top: 7px; height: 6px; }
+.tl-note { margin-top: 18px; font-size: 14px; color: var(--muted); max-width: 760px; }
+@media (max-width: 640px) {
+  .bt.tl col.w-gap, .bt.tl .c-gap, .bt.tl col.w-total, .bt.tl col.w-firsts, .bt.tl col.w-bar, .bt.tl .c-bar { display: none; }
+  .bt.tl col.w-set { width: auto; }
+  .dbar.under { display: block; }
+  .bt.tl col.w-n { width: 32px; }
+  .bt.tl col.w-dps, .bt.tl col.w-score { width: 86px; }
+  .bt.tl td.c-d small { display: block; }
+  .toplinks .guide-link { display: none; } /* the logo goes to the class guide */
+  .brand span { white-space: nowrap; }
+}

@@ -43,6 +43,9 @@ code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; colo
 .brand span { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .5px; color: var(--text-2); }
 .brand:hover { text-decoration: none; }
 .bis { font-size: 14px; font-weight: 600; }
+.toplinks { display: flex; gap: 18px; }
+.toplinks a { white-space: nowrap; }
+@media (max-width: 640px) { .toplinks .guide-link { display: none; } } /* the logo goes to the class guide */
 .top h1 { margin-top: 20px; font-size: clamp(34px, 5vw, 48px); font-weight: 700; letter-spacing: -.3px; }
 .lede { margin: 6px 0 0; color: var(--muted); }
 .tabs { display: flex; gap: 6px; margin: 18px 0 16px; overflow-x: auto; scrollbar-width: none; }

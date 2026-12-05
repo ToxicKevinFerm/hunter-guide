@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forever Hunter · Toplist</title>
+<link rel="icon" href="https://wow.zamimg.com/images/wow/icons/medium/classicon_hunter.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../prebis-new/style.css?v=a8118449fd">
+<link rel="stylesheet" href="toplist.css?v=035917c473">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="brand" href="../guide/">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4"/><path d="M14 4h6v6"/><path d="M4 14c4 0 6 2 6 6"/></svg>
+        <span>Forever Hunter</span>
+      </a>
+      <span class="toplinks"><a class="bis" href="../prebis-new/">Pre-raid BiS ↗</a><a class="bis guide-link" href="../guide/">Class guide ↗</a></span>
+    </div>
+    <h1>Toplist</h1>
+    <p class="lede">Every pre-raid best in slot set, ranked by DPS for a fight length and a number of targets, and scored over all of them.</p>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="list" aria-selected="true">Toplist</button>
+      <button role="tab" data-tab="score" aria-selected="false">Score</button>
+    </nav>
+  </div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="wrap bar-in">
+    <div class="group" id="lengroup"><span>Fight length</span><div class="seg" id="len"></div></div>
+    <div class="group" id="targetsgroup"><span>Targets</span><div class="seg" id="targets"></div></div>
+    <div class="group"><span>Improved Tracking</span><div class="seg" id="track"></div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="list"></div>
+  <p class="tl-note" id="note"></p>
+</main>
+
+<script src="data.js?v=b9ba4cb178"></script>
+<script src="app.js?v=bc5331e5cb"></script>
+</body>
+</html>
