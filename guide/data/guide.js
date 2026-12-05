@@ -1,6 +1,6 @@
 // The class guide's content: specs, playstyles, builds and talent notes.
-// Build DPS (dps): the 3 minute DPS of the build's Max · AV set on the pre-raid BiS page (data.js, master 4269136e8f,
-// 2026-11-26), Improved Tracking counted (dpsTracked; BM has none). SV Turret wears the MM Turret set: scaled by MM's change.
+// Build DPS (dps): the 3 minute DPS of the build's Max · AV set on the pre-raid BiS page (data.js, master 554a347eca,
+// 2026-12-05), Improved Tracking counted (dpsTracked; BM has none). SV Turret wears the MM Turret set: scaled by MM's change.
 // 90 and 300 keep each build's 2026-11-19 ratio to its 180. Not simmed again.
 // Other DPS numbers: WoWSims Forever master 84c19d4326 (2026-11-19), each preset build
 // over the spec's defaults.siml as the site loads it: Orc, the playstyle's pre-raid BiS (Max), full raid buffs and
@@ -9,8 +9,8 @@
 window.GUIDE = {
   meta: {
     simDate: '2026-11-19',
-    dpsDate: '2026-11-26',
-    dpsForever: '4269136e8f',
+    dpsDate: '2026-12-05',
+    dpsForever: '554a347eca',
     forever: '84c19d4326',
     iterations: 3000,
   },
@@ -19,9 +19,9 @@ window.GUIDE = {
     { id: 'sv', name: 'Survival', icon: 'ability_hunter_swiftstrike', color: '#c7a35a',
       text: 'The melee hybrid. Weave between Auto Shots for the top DPS, or dual wield in melee with a pet and hawks.' },
     { id: 'mm', name: 'Marksmanship', icon: 'ability_marksmanship', color: '#7fb4e0',
-      text: 'Pure ranged, no pet (Lone Wolf). The best DPS without weaving and the easiest to play.' },
+      text: 'Pure ranged, with a Raptor out or none (Lone Wolf). The best DPS without weaving and the easiest to play.' },
     { id: 'bm', name: 'Beast Mastery', icon: 'ability_hunter_beasttaming', color: '#a9d271',
-      text: 'A Raptor and two hawks from range. Brings a pet, gives up about 40 DPS to Marksmanship.' },
+      text: 'A Cat and two hawks from range. Brings a pet, gives up about 31 DPS to Marksmanship.' },
   ],
 
   playstyles: {
@@ -43,24 +43,24 @@ window.GUIDE = {
 
   builds: [
     { id: 'sv-weave', spec: 'sv', ps: 'weave', main: true, name: 'SV Weave', sub: 'Lone Wolf, no pet',
-      talents: '-00530501114-500230230050220151', pet: null, difficulty: 'Hard',
-      dps: { 90: 1236.6, 180: 1215.3, 300: 1204.5 },
+      talents: '-00530501114-500230230050221051', pet: null, difficulty: 'Hard',
+      dps: { 90: 1093.3, 180: 1074.5, 300: 1065.0 },
       sources: { auto: 264, shots: 424, melee: 494, pet: 0, other: 72 },
       when: 'The top hunter DPS in Forever, on any boss you can stand next to. Pick the two-hander and the bow as a pair (Arcanite Reaper with Blackcrow on the Max set).',
       notes: ["Can't weave a fight? The same talents at range do 960, about what the SV Turret respec does."],
-      talentValues: { 'Lethal Attacks': [56.8, 11.1], 'Improved Stings': [25.0, 8.7], 'Careful Aim': [84.2, 16.8], 'Improved Arcane Shot': [13.7, null], 'Lone Wolf': [207.5, null], 'Trueshot Aura': [19.3, null], 'Mortal Shots': [35.6, 8.9], 'Improved Tracking': [59.3, 11.8], 'Survivalist': [0, 0], 'Savage Strikes': [13.4, 6.6], 'Clever Traps': [8.8, 4.4], 'Surefooted': [40.2, 12.7], "Predator's Edge": [34.6, 7.3], 'Resourcefulness': [79.5, 3.4], 'Expose Prey': [69.3, 21.2], 'Strider Kick': [81.0, null], 'Lightning Reflexes': [79.4, 16.3], 'Lacerating Strikes': [18.7, null] } },
+      talentValues: { 'Lethal Attacks': [56.8, 11.1], 'Improved Stings': [25.0, 8.7], 'Careful Aim': [84.2, 16.8], 'Improved Arcane Shot': [13.7, null], 'Lone Wolf': [207.5, null], 'Trueshot Aura': [19.3, null], 'Mortal Shots': [35.6, 8.9], 'Improved Tracking': [59.3, 11.8], 'Survivalist': [0, 0], 'Savage Strikes': [13.4, 6.6], 'Clever Traps': [8.8, 4.4], 'Surefooted': [40.2, 12.7], "Predator's Edge": [34.6, 7.3], 'Resourcefulness': [79.5, 3.4], 'Expose Prey': [69.3, 21.2], 'Lightning Reflexes': [79.4, 16.3], 'Lacerating Strikes': [18.7, null] } },
 
     { id: 'sv-turret', spec: 'sv', ps: 'weave', psLabel: 'Turret', name: 'SV Turret', sub: 'respec for range, no pet',
       talents: '3-00510503113-52225303000021004', pet: null, difficulty: 'Easy',
-      dps: { 90: 943.9, 180: 917.3, 300: 905.9 },
+      dps: { 90: 858.4, 180: 834.2, 300: 823.9 },
       sources: { auto: 425, shots: 534, melee: 0, pet: 0, other: 19 },
-      when: 'Survival from range, for a night of fights you can\'t melee. MM Turret does 153 more, so if you\'re turreting on purpose, play MM.',
+      when: 'Survival from range, for a night of fights you can\'t melee. MM Turret does 139 more, so if you\'re turreting on purpose, play MM.',
       notes: [],
       talentValues: { 'Deadly Aspects': [49.7, 14.8], 'Lethal Attacks': [42.0, 8.3], 'Improved Stings': [7.8, null], 'Careful Aim': [54.0, 10.8], 'Improved Arcane Shot': [35.1, 16.1], 'Lone Wolf': [161.6, null], 'Trueshot Aura': [26.4, null], 'Mortal Shots': [38.5, 12.9], 'Improved Tracking': [46.2, 9.3], 'Deflection': [0, 0], 'Entrapment': [0, 0], 'Savage Strikes': [0, 0], 'Survivalist': [0, 0], 'Improved Wing Clip': [0, 0], 'Surefooted': [0.8, 0.3], 'Resourcefulness': [3.0, -0.7], 'Expose Prey': [-0.4, null], 'Lightning Reflexes': [52.0, 12.9] } },
 
     { id: 'sv-melee', spec: 'sv', ps: 'melee', main: true, name: 'SV Melee', sub: 'Raptor + hawks',
       talents: '53200005001-005005-5002302300500221', pet: 'Raptor', difficulty: 'Medium',
-      dps: { 90: 1062.7, 180: 1030.8, 300: 1011.1 },
+      dps: { 90: 1025.7, 180: 994.9, 300: 975.9 },
       sources: { auto: 27, shots: 70, melee: 497, pet: 272, other: 118 },
       when: 'Dual wield in melee with Aspect of the Beast, a Raptor and two hawks. No weaving: you step out only for Serpent Sting, with Strider Kick speeding you up. Crusader on the main hand, and Careful Aim makes Intellect count.',
       notes: ["Mana-safe swap: Resourcefulness 2/2 for Survivalist's Discipline costs 14 DPS in a 3 minute fight with full consumables, but does 94 more when mana is tight. Hover either talent for the details."],
@@ -68,30 +68,30 @@ window.GUIDE = {
 
     { id: 'sv-melee-lw', spec: 'sv', ps: 'melee', name: 'SV Melee, Lone Wolf', sub: 'no pet',
       talents: '5-005315001-500230230050022151', pet: null, difficulty: 'Medium', valuesFrom: 'sv-melee',
-      dps: { 90: 991.1, 180: 971.4, 300: 957.9 },
+      dps: { 90: 937.7, 180: 919.1, 300: 906.3 },
       when: 'No pet to keep alive: fights where the pet dies to cleave or AoE, or if you don\'t want one. 59 less on a 3 minute boss, 53 less at 5 minutes.',
       notes: [] },
 
     { id: 'mm-turret', spec: 'mm', ps: 'turret', main: true, name: 'MM Turret', sub: 'Sniper Shot, no pet',
       talents: '5-0053452511522051-5', pet: null, difficulty: 'Easy',
-      dps: { 90: 1105.7, 180: 1070.2, 300: 1062.0 },
+      dps: { 90: 1005.6, 180: 973.3, 300: 965.8 },
       sources: { auto: 450, shots: 671, melee: 0, pet: 0, other: 20 },
-      when: 'Stand at range and shoot. The best DPS without weaving and the easiest build to play. Deep Jungle Rifle, a slow gun practically the same as Eaglehorn Long Bow.',
+      when: 'Stand at range and shoot, no pet. The easiest build to play; since the 12-04 hotfix MM with a pet does more. Deep Jungle Rifle, a slow gun practically the same as Eaglehorn Long Bow.',
       notes: ['Sniper Shot goes last in the priority and once before the pull. Efficiency stays at 4/5 to afford it.'],
       talentValues: { 'Deadly Aspects': [80.8, 13.3], 'Lethal Attacks': [53.5, 10.7], 'Improved Stings': [25.8, 9.1], 'Efficiency': [17.8, 0.4], 'Careful Aim': [63.9, 12.8], 'Rapid Killing': [0, 0], 'Improved Arcane Shot': [59.0, 52.6], 'Lone Wolf': [188.7, null], 'Trueshot Aura': [31.2, null], 'Mortal Shots': [70.6, 14.1], 'Rapid Recuperation': [11.9, 0.8], 'Barrage': [15.0, 7.5], 'Ranged Weapon Specialization': [53.0, 10.6], 'Sniper Shot': [69.3, null], 'Improved Tracking': [53.9, 10.8] } },
 
 
     { id: 'mm-pet', spec: 'mm', ps: 'turret', name: 'MM with a pet', sub: 'Raptor, no Lone Wolf',
-      talents: '5-0053552501522051-5', pet: 'Raptor', difficulty: 'Easy', valuesFrom: 'mm-turret',
-      dps: { 90: 1065.9, 180: 1031.2, 300: 1026.2 },
-      when: 'When you want a pet out anyway: world content, adds to tank, or a raid that wants one. Costs 39 on a raid boss. The Lone Wolf point goes into Efficiency.',
+      talents: '502-0053552501520051-5', pet: 'Raptor', difficulty: 'Easy', valuesFrom: 'mm-turret',
+      dps: { 90: 1031.0, 180: 997.4, 300: 992.6 },
+      when: 'When you want a pet out anyway: world content, adds to tank, or a raid that wants one. Does 24 more than Lone Wolf on a raid boss. The Lone Wolf point goes into Efficiency, Barrage’s two into Focused Fire.',
       notes: [] },
 
-    { id: 'bm-turret', spec: 'bm', ps: 'turret', main: true, name: 'BM Turret', sub: 'Raptor + hawks',
-      talents: '5320001505101251-00530502014', pet: 'Raptor', difficulty: 'Medium',
-      dps: { 90: 1059.5, 180: 1029.9, 300: 1014.5 },
+    { id: 'bm-turret', spec: 'bm', ps: 'turret', main: true, name: 'BM Turret', sub: 'Cat + hawks',
+      talents: '5320001505101251-00530502014', pet: 'Cat', difficulty: 'Medium',
+      dps: { 90: 994.3, 180: 966.5, 300: 952.0 },
       sources: { auto: 345, shots: 304, melee: 0, pet: 350, other: 15 },
-      when: 'A Raptor and two hawks from range. Summon Hawk takes Arcane Shot\'s place (they share a cooldown). Raptor is the best pet family in the sim.',
+      when: 'A Cat with Faster Attack II and two hawks from range. Summon Hawk takes Arcane Shot\'s place (they share a cooldown). The sim\'s BM preset took the Cat over the Raptor after the 12-04 hotfix.',
       notes: [],
       talentValues: { 'Deadly Aspects': [73.7, 11.6], 'Endurance Training': [0, 0], 'Focused Fire': [19.3, 9.7], 'Bestial Swiftness': [0, null], 'Unleashed Fury': [41.2, 8.2], 'Ferocity': [31.6, 8.0], 'Summon Hawk': [42.0, null], 'Intimidation': [0, null], 'Bestial Discipline': [11.8, 7.0], 'Frenzy': [27.3, 2.5], 'Bestial Wrath': [18.4, null], 'Lethal Attacks': [37.3, 7.6], 'Improved Stings': [20.3, 7.1], 'Careful Aim': [49.9, 10.0], 'Improved Arcane Shot': [3.6, 1.7], 'Trueshot Aura': [24.3, null], 'Mortal Shots': [33.1, 8.3] } },
   ],
@@ -99,13 +99,13 @@ window.GUIDE = {
   // Rows of the "Which spec?" table that are not builds of their own.
   extraRows: [
     { after: 'sv-weave', name: 'SV Weave, normal weave rotation', sub: 'same talents, simpler rotation', build: 'sv-weave', difficulty: 'Medium',
-      dps: { 90: 1216.5, 180: 1191.6, 300: 1161.6 } },
+      dps: { 90: 1090.7, 180: 1068.4, 300: 1041.5 } },
   ],
 
   // Notes on the talents that are a decision or have a practical catch. Not a tooltip: the game text is shown above
   // the note. A talent with a note gets the "i" badge. buildTalentNotes replace the general note in one build.
   talentNotes: {
-    'Lone Wolf': 'The biggest talent we have: 189 DPS on MM, 208 on SV Weave. It only works with no pet out, so dismiss the pet before the pull; a pet you forgot costs you 20%. Keeping a pet on purpose costs about 75 DPS on MM and 246 on SV Weave.',
+    'Lone Wolf': 'The biggest talent we have: 189 DPS on MM, 208 on SV Weave. It only works with no pet out, so dismiss the pet before the pull; a pet you forgot costs you 15%. Keeping a pet on purpose costs about 75 DPS on MM and 246 on SV Weave.',
     'Deadly Aspects': 'One of the best talents in every build (74 to 81 DPS), and it works through your aspect: Hawk at range, Beast in melee. On SV Melee you must sit in Aspect of the Beast or these 5 points do nothing. It is also why turret wants a fast bow: more Auto Shots, more procs.',
     'Careful Aim': 'Makes Intellect a damage stat: about 2.2 Ranged Attack Power a point on weave, and about 1.9 Attack Power in melee, where SV Melee takes it over Lightning Reflexes and Lacerating Strikes. Don\'t throw out Intellect gear just because it isn\'t Agility; check the stat table under Stats & hit.',
     'Improved Arcane Shot': 'All or nothing: on MM the 5th point alone is worth 53 of its 59 DPS, because it buys about 7 more Arcane Shots a fight. Never stop at 4/5.',
@@ -113,8 +113,8 @@ window.GUIDE = {
     'Sniper Shot': 'Worth 69 DPS on MM. Cast one before the pull as your opener, then keep it last in your priority. Auto Shot keeps firing through the 4 s cast.',
     'Improved Tracking': 'Only counts while you track the boss\'s creature type. Set tracking every pull: forgetting it costs 35 to 59 DPS, depending on the build.',
     'Expose Prey': 'Only procs from hits on your Hunter\'s Mark target, so keep Hunter\'s Mark on the boss. Worth 69 DPS on weave; the 2nd point alone is 21.',
-    'Resourcefulness': 'On SV Weave the first point is the one that matters: about 76 of its 80 DPS. Weaving spends mana on Raptor Strike, Mongoose Bite and Strider Kick all fight, and this makes them 60% cheaper. Never drop the first point.',
-    'Strider Kick': 'Worth 81 DPS on weave: a weapon hit on an 8 s cooldown, plus 30% run speed for the walk back out. Use it the moment you arrive in melee.',
+    'Resourcefulness': 'On SV Weave the first point is the one that matters: about 76 of its 80 DPS. Weaving spends mana on Raptor Strike and Mongoose Bite all fight, and this makes them 60% cheaper. Never drop the first point.',
+    'Strider Kick': 'Since the 12-04 hotfix it shares Aimed Shot\'s and Multi-Shot\'s cooldown, so SV Weave drops it for a point in Survivalist\'s Discipline. SV Melee keeps it: use it on cooldown, and its run speed carries your Sting run.',
     'Lacerating Strikes': 'The capstone is small: 19 DPS on weave. SV Melee skips it: there Careful Aim and the last Lethal Attacks point do 14 more than Lightning Reflexes and Lacerating Strikes. A new Mongoose Bite replaces the bleed (no rollover), so never hold Bite back to protect it.',
     'Summon Hawk': 'Shares Arcane Shot\'s cooldown, so every hawk costs you an Arcane Shot and still comes out ahead: 42 DPS on BM. On SV Melee it\'s 82, the reason that build spends 16 points in Beast Mastery.',
     'Surefooted': '3% hit toward the 8% cap: with it Survival needs only 5% from gear, 3% with the Devilsaur set. Worth about 39 DPS, more if you\'re under the cap.',
@@ -146,6 +146,7 @@ window.GUIDE = {
     'Strider Kick': ['ability_hunter_pet_tallstrider', 1317257], 'Raptor Strike': ['ability_meleedamage', 14266],
     'Mongoose Bite': ['ability_hunter_swiftstrike', 14271], 'Wing Clip': ['ability_rogue_trip', 14268],
     'Immolation Trap': ['spell_fire_flameshock', 14305], 'Rapid Fire': ['ability_hunter_runningshot', 3045],
+    'Explosive Trap': ['spell_fire_selfdestruct', 14317], 'Volley': ['ability_marksmanship', 14295],
     'Bestial Wrath': ['ability_druid_ferociousbite', 19574], 'Racial': ['racial_orc_berserkerstrength', 20572],
     'Pet attack': ['ability_hunter_pet_raptor', null], 'Major Frenzy Potion': ['inv_potione_6', null, 250943],
     'Goblin Sapper Charge': ['spell_fire_selfdestruct', null, 10646], 'Major Mana Potion': ['inv_potion_76', null, 13444],
@@ -157,51 +158,51 @@ window.GUIDE = {
   rotations: {
     'weave-max': {
       apl: 'default.apl.siml',
-      variant: { name: 'Max weave', difficulty: 'Hard', dps: { 90: 1236.6, 180: 1215.3, 300: 1204.5 },
+      variant: { name: 'Max weave', difficulty: 'Hard', dps: { 90: 1093.3, 180: 1074.5, 300: 1065.0 },
         text: 'Walk in after every Auto Shot, swing, walk straight back out. The most damage, and it hardly ever runs out of mana.' },
       opener: [
         { cast: ["Hunter's Mark"], note: 'before the pull' },
         { cast: ['Aspect of the Hawk'], note: 'before the pull' },
+        { cast: ['Racial', 'Major Frenzy Potion'], note: 'at the pull' },
         { cast: ['Serpent Sting'] },
         { cast: ['Arcane Shot'] },
         { cast: ['Multi-Shot'] },
-        { cast: ['Walk in', 'Raptor Strike', 'Strider Kick', 'Swing'] },
-        { cast: ['Walk out', 'Rapid Fire', 'Racial', 'Major Frenzy Potion'], note: '5 s' },
-        { cast: ['Multi-Shot'] },
-        { cast: ['Arcane Shot'] },
-        { cast: ['Walk in', 'Immolation Trap', 'Swing'] },
+        { cast: ['Walk in', 'Rapid Fire', 'Raptor Strike', 'Mongoose Bite', 'Swing'], note: '5 s' },
+        { cast: ['Walk out', 'Arcane Shot'] },
+        { cast: ['Walk in', 'Swing', 'Immolation Trap'] },
+        { cast: ['Walk out', 'Multi-Shot'] },
       ],
       cycle: [
         { step: 'range', title: 'At range', press: [
           { cast: 'Serpent Sting', text: "If it isn't on the target." },
           { cast: 'Arcane Shot', text: "If it's ready." },
           { cast: 'Multi-Shot', text: "If it's ready." },
-          { cast: 'Rapid Fire', text: 'Out here, not in melee: from 5 s in, on cooldown.' },
+          { cast: 'Rapid Fire', text: 'Out of melee: from 5 s in, on cooldown. Your racial and other cooldowns go at the pull.' },
         ] },
         { step: 'move', title: 'Walk in', when: 'Your Auto Shot goes off.', text: "Go straight away. Your swing will restart the bow's timer, so the sooner it lands after the shot, the less bow time it costs." },
         { step: 'melee', title: 'In melee', press: [
           { cast: 'Swing', text: 'Your two-hander swings on its own: that swing is what you came for.' },
           { cast: 'Raptor Strike', text: 'Press it as you arrive, if it\'s ready. It goes off on that swing; the game only takes it in melee range.' },
-          { cast: 'Strider Kick', text: "The moment you arrive, if it's ready." },
           { cast: 'Mongoose Bite', text: "If it's lit." },
           { cast: 'Immolation Trap', text: "If it's ready." },
-          { cast: 'Wing Clip', text: 'Only if [[Strider Kick]] is more than 1.5 s away.' },
+          { cast: 'Wing Clip', text: 'When nothing above is ready.' },
         ] },
-        { step: 'move', title: 'Walk out', when: 'Your two-hander has swung, hit or miss.', text: 'Back to about 13 yd. If your global cooldown or [[Strider Kick]] comes up within 0.4 s, press it first, then go.' },
+        { step: 'move', title: 'Walk out', when: 'Your two-hander has swung, hit or miss.', text: 'Back to about 13 yd. If your global cooldown comes up within 0.4 s, press your melee key first, then go.' },
       ],
       after: "Back to the start: you're out again before your next Auto Shot. [[Hunter's Mark]] whenever it falls off.",
       tips: [
-        { text: 'A melee swing restarts your [[Auto Shot]] timer, so every weave pushes your next shot back by the time between the shot and the swing: about 1.3 s of bow time. Go in right after a shot so the swing lands as early as possible. The swing, [[Raptor Strike]], [[Mongoose Bite]] and [[Strider Kick]] are worth more than the bow time you give up.' },
+        { text: 'A melee swing restarts your [[Auto Shot]] timer, so every weave pushes your next shot back by the time between the shot and the swing: about 1.3 s of bow time. Go in right after a shot so the swing lands as early as possible. The swing, [[Raptor Strike]] and [[Mongoose Bite]] are worth more than the bow time you give up.' },
+        { text: 'Two or more targets: [[Multi-Shot]] first, and [[Explosive Trap]] at your feet while you\'re in melee. Five or more: [[Volley]]. [[Serpent Sting]] up to three targets while you\'re above half mana.' },
         { text: 'Each weave lasts as long as your slower weapon, so pick the two-hander and the bow as a pair: Arcanite Reaper with Blackcrow on the Max set, Arcanite Reaper with Deep Jungle Rifle on the AV set, The Blackrock Slicer with Bloodseeker on Cheap.' },
         { text: 'Step out just past the dead zone. It ends at 11.67 yd, so about 12 to 13 yd is enough; every step further is walking you\'ll have to do again.' },
         { text: 'Turn off the combat setting that swaps between Auto Attack and Auto Shot when you change range: it can delay both your next swing and your next shot.' },
-        { text: 'Mana is on your side: max weave hardly ever runs dry with full buffs, while normal weave runs dry around 3:45. At 5 minutes max weave is 36 ahead (1242 against 1207).' },
+        { text: 'Mana is on your side: max weave hardly ever runs dry with full buffs, while normal weave runs dry around 3:30. At 5 minutes max weave is 24 ahead (1065 against 1042).' },
         { text: 'Your reactions set the pace. The sim plays with 150 to 350 ms; SV Weave stayed ahead of MM Turret up to about 0.66 s reactions (2026-11-03).' },
       ],
     },
     'weave-normal': {
       apl: 'normal_weave.apl.siml',
-      variant: { name: 'Normal weave', difficulty: 'Medium', dps: { 90: 1216.5, 180: 1191.6, 300: 1161.6 },
+      variant: { name: 'Normal weave', difficulty: 'Medium', dps: { 90: 1090.7, 180: 1068.4, 300: 1041.5 },
         text: 'Shots first. Walk in only while your shots are cooling, stay for the melee cooldowns, then walk out. Calmer, but it runs out of mana on long fights.' },
       opener: [
         { cast: ["Hunter's Mark"], note: 'before the pull' },
@@ -210,12 +211,11 @@ window.GUIDE = {
         { cast: ['Aimed Shot'] },
         { cast: ['Serpent Sting'] },
         { cast: ['Arcane Shot'] },
-        { cast: ['Aimed Shot'] },
-        { cast: ['Arcane Shot'] },
-        { cast: ['Walk in', 'Strider Kick'] },
+        { cast: ['Walk in', 'Raptor Strike'] },
         { cast: ['Mongoose Bite'] },
         { cast: ['Immolation Trap'] },
         { cast: ['Walk out', 'Aimed Shot'] },
+        { cast: ['Arcane Shot'] },
       ],
       cycle: [
         { step: 'range', title: 'At range', press: [
@@ -223,21 +223,21 @@ window.GUIDE = {
           { cast: 'Serpent Sting', text: "If it isn't on the target." },
           { cast: 'Arcane Shot', text: 'When [[Aimed Shot]] is more than 0.5 s away.' },
         ] },
-        { step: 'move', title: 'Walk in', when: '[[Aimed Shot]] and [[Arcane Shot]] both have more than 1.5 s left, and your Auto Shot just went off.', text: 'Your shots are cooling, so this is the time to spend your melee cooldowns.' },
+        { step: 'move', title: 'Walk in', when: '[[Aimed Shot]] and [[Arcane Shot]] both have more than 1 s left, and your Auto Shot just went off.', text: 'Your shots are cooling, so this is the time to spend your melee cooldowns.' },
         { step: 'melee', title: 'In melee', press: [
           { cast: 'Swing', text: "Attack on: your swings keep going the whole time you're in." },
           { cast: 'Raptor Strike', text: 'On cooldown.' },
-          { cast: 'Strider Kick', text: 'On cooldown.' },
           { cast: 'Mongoose Bite', text: "If it's lit." },
           { cast: 'Immolation Trap', text: 'On cooldown.' },
-          { cast: 'Wing Clip', text: 'Only when nothing above comes up within 1.5 s.' },
+          { cast: 'Wing Clip', text: 'Only when nothing above comes up within 1 s.' },
         ] },
-        { step: 'move', title: 'Walk out', when: "Nothing in melee comes up within 1.5 s: [[Strider Kick]], [[Immolation Trap]], and [[Mongoose Bite]] if it's lit.", text: 'Stay in while one of them is coming, then go back to about 13 yd.' },
+        { step: 'move', title: 'Walk out', when: "Nothing in melee comes up within 1 s: [[Immolation Trap]], and [[Mongoose Bite]] if it's lit.", text: 'Stay in while one of them is coming, then go back to about 13 yd.' },
       ],
       after: "Back to the start. [[Hunter's Mark]] whenever it falls off.",
       tips: [
         { text: 'The difference from max weave: you don\'t go in on every shot. Your shots come first, and you go in to spend your melee cooldowns, then stay at range until they\'re back.' },
-        { text: '15 DPS behind max weave in a 3 minute fight, but it runs out of mana around 3:45: 36 behind at 5 minutes. Fine for short fights, or while max weave\'s pace is too much.' },
+        { text: 'Two or more targets: [[Multi-Shot]] in place of [[Aimed Shot]], and [[Explosive Trap]] at your feet while you\'re in melee. Five or more: [[Volley]]. [[Serpent Sting]] up to three targets while you\'re above half mana.' },
+        { text: '6 DPS behind max weave in a 3 minute fight, but it runs out of mana around 3:30: 24 behind at 5 minutes. Fine for short fights, or while max weave\'s pace is too much.' },
         { text: 'Dual wielding? Play this one: staying in melee gives the off hand time to swing. Two one-handers do 59 more here than with max weave, but a two-hander with max weave is still 68 higher.' },
         { text: 'Step out just past the dead zone. It ends at 11.67 yd, so about 12 to 13 yd is enough; every step further is walking you\'ll have to do again.' },
         { text: 'Turn off the combat setting that swaps between Auto Attack and Auto Shot when you change range: it can delay both your next swing and your next shot.' },
@@ -267,6 +267,7 @@ window.GUIDE = {
       tips: [
         { talent: 'Sniper Shot', text: 'Open with [[Sniper Shot]]: start the cast about 3.5 s before the pull so it lands as the fight starts. Worth about 6 DPS.' },
         { text: '[[Serpent Sting]] does the most damage for the time it takes of all your shots: keep it up all fight, but only recast it once it falls off.' },
+        { text: 'Two or more targets: [[Multi-Shot]] first. Five or more: [[Volley]]. [[Serpent Sting]] up to three targets while you\'re above half mana.' },
         { text: '[[Major Mana Potion]] and [[Demonic Rune]] when you run low. With full buffs, Lesser Mana Oil and Elixir of Greater Intellect, MM turret runs out of mana around 5:30.' },
         { talent: 'Improved Tracking', text: 'Track the boss\'s creature type every pull, for Improved Tracking.' },
         { pet: true, text: 'Send the pet in at the pull and keep it alive.' },
@@ -295,6 +296,7 @@ window.GUIDE = {
       tips: [
         { text: '[[Summon Hawk]] and [[Arcane Shot]] share a cooldown. Two hawks, then one Arcane Shot: 29 DPS more than hawks only and 42 more than Arcane Shot only.' },
         { text: '[[Bestial Wrath]], [[Rapid Fire]], your racial and [[Major Frenzy Potion]] together, from about 5 s in.' },
+        { text: 'Two or more targets: [[Multi-Shot]] first. Five or more: [[Volley]]. [[Serpent Sting]] up to three targets while you\'re above half mana.' },
         { text: '[[Major Mana Potion]] and [[Demonic Rune]] when you run low.' },
       ],
     },
@@ -328,6 +330,7 @@ window.GUIDE = {
         { text: 'Shoot on the way in: [[Serpent Sting]], [[Arcane Shot]] and [[Multi-Shot]] while you walk to the boss, and again on the way back from a Sting run.' },
         { text: 'Don\'t run out for [[Serpent Sting]] early. Recasting it with 2 s left loses about 25 DPS against waiting for it to fall off.' },
         { text: 'Traps land at your feet, so drop [[Immolation Trap]] while you stand in melee.' },
+        { text: 'Two or more targets: [[Explosive Trap]] at your feet. Five or more: [[Volley]]. Your Sting run stings up to three targets while you\'re above half mana.' },
         { talent: 'Expose Prey', text: 'Expose Prey lights up [[Mongoose Bite]] often, but only on your [[Hunter\'s Mark]] target: keep the mark on the boss.' },
         { pet: true, text: 'Send the pet in at the pull and keep it alive. Raptor is the best family.' },
         { pet: false, text: 'Lone Wolf: no pet out, ever. Dismiss it before the pull.' },
