@@ -34,3 +34,15 @@ main.wrap { padding-top: 20px; padding-bottom: 48px; }
   .toplinks .guide-link { display: none; } /* the logo goes to the class guide */
   .brand span { white-space: nowrap; }
 }
+/* Folds: a playstyle's sets that rank next to each other sit under the best of them, behind a small button. */
+.bt.tl button.fold { margin-left: 10px; padding: 1px 9px 1px 7px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; line-height: 18px; vertical-align: 1px; cursor: pointer; white-space: nowrap; }
+.bt.tl button.fold::before { content: "▸"; display: inline-block; margin-right: 4px; transition: transform .15s; }
+.bt.tl button.fold[aria-expanded="true"]::before { transform: rotate(90deg); }
+.bt.tl button.fold:hover { border-color: var(--amber); color: var(--text); }
+.bt.tl tr.sub td { background-color: #ffffff05; }
+.bt.tl tr.sub td.c-set { padding-left: 24px; box-shadow: inset 2px 0 0 var(--line-2); }
+.bt.tl tr.sub td.c-set a { font-weight: 500; color: var(--text-2, var(--text)); }
+@media (max-width: 640px) {
+  .bt.tl button.fold { margin-left: 6px; }
+  .bt.tl tr.sub td.c-set { padding-left: 16px; }
+}
