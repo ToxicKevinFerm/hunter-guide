@@ -15,7 +15,7 @@
   // The weave cycle's four steps, as the class guide's rotation section words them.
   const STEPS = {
     max: [
-      { title: 'At range', text: 'Serpent Sting, Arcane Shot, Multi-Shot: whatever is ready.' },
+      { title: 'At range', text: 'Serpent Sting, Arcane Shot, Aimed Shot: whatever is ready.' },
       { title: 'Walk in', text: 'When: your Auto Shot goes off.' },
       { title: 'In melee', text: 'Raptor Strike, Strider Kick, Mongoose Bite if lit, Immolation Trap.' },
       { title: 'Walk out', text: 'When: your two-hander has swung, hit or miss.' },
@@ -165,7 +165,7 @@
   const SHARED = { 'Multi-Shot': 'aimed', 'Aimed Shot': 'aimed' };
   const ON_GCD = new Set(['Serpent Sting', 'Arcane Shot', 'Multi-Shot', 'Aimed Shot', 'Strider Kick', 'Mongoose Bite', 'Immolation Trap', 'Wing Clip']);
   const BARS = {
-    max: [['At range', ['Auto Shot', 'Serpent Sting', 'Arcane Shot', 'Multi-Shot']], ['In melee', ['Swing', 'Raptor Strike', 'Strider Kick', 'Mongoose Bite', 'Immolation Trap', 'Wing Clip']], ['Move', ['Walk in', 'Walk out']]],
+    max: [['At range', ['Auto Shot', 'Serpent Sting', 'Arcane Shot', 'Aimed Shot']], ['In melee', ['Swing', 'Raptor Strike', 'Strider Kick', 'Mongoose Bite', 'Immolation Trap', 'Wing Clip']], ['Move', ['Walk in', 'Walk out']]],
     normal: [['At range', ['Auto Shot', 'Aimed Shot', 'Serpent Sting', 'Arcane Shot']], ['In melee', ['Swing', 'Raptor Strike', 'Strider Kick', 'Mongoose Bite', 'Immolation Trap', 'Wing Clip']], ['Move', ['Walk in', 'Walk out']]],
   };
   const AUTO = new Set(['Auto Shot', 'Swing']);

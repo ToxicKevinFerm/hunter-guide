@@ -44,7 +44,7 @@ window.GUIDE = {
   builds: [
     { id: 'sv-weave', spec: 'sv', ps: 'weave', main: true, name: 'SV Weave', sub: 'Lone Wolf, no pet',
       talents: '-00530501114-500230230050221051', pet: null, difficulty: 'Hard',
-      dps: { 90: 1067.3, 180: 1048.9, 300: 1039.6 },
+      dps: { 90: 1063.4, 180: 1051.8, 300: 1046.1 },
       sources: { auto: 264, shots: 424, melee: 494, pet: 0, other: 72 },
       when: 'The top hunter DPS in Forever, on any boss you can stand next to. Pick the two-hander and the bow as a pair (Arcanite Reaper with Blackcrow on the Max set).',
       notes: ["Can't weave a fight? The same talents at range do 960, about what the SV Turret respec does."],
@@ -158,7 +158,7 @@ window.GUIDE = {
   rotations: {
     'weave-max': {
       apl: 'default.apl.siml',
-      variant: { name: 'Max weave', difficulty: 'Hard', dps: { 90: 1067.3, 180: 1048.9, 300: 1039.6 },
+      variant: { name: 'Max weave', difficulty: 'Hard', dps: { 90: 1063.4, 180: 1051.8, 300: 1046.1 },
         text: 'Walk in after every Auto Shot, swing, walk straight back out. The most damage, and it hardly ever runs out of mana.' },
       opener: [
         { cast: ["Hunter's Mark"], note: 'before the pull' },
@@ -166,17 +166,17 @@ window.GUIDE = {
         { cast: ['Racial', 'Major Frenzy Potion'], note: 'at the pull' },
         { cast: ['Serpent Sting'] },
         { cast: ['Arcane Shot'] },
-        { cast: ['Multi-Shot'] },
+        { cast: ['Aimed Shot'] },
         { cast: ['Walk in', 'Rapid Fire', 'Raptor Strike', 'Mongoose Bite', 'Swing'], note: '5 s' },
         { cast: ['Walk out', 'Arcane Shot'] },
         { cast: ['Walk in', 'Swing', 'Immolation Trap'] },
-        { cast: ['Walk out', 'Multi-Shot'] },
+        { cast: ['Walk out', 'Aimed Shot'] },
       ],
       cycle: [
         { step: 'range', title: 'At range', press: [
           { cast: 'Serpent Sting', text: "If it isn't on the target." },
           { cast: 'Arcane Shot', text: "If it's ready." },
-          { cast: 'Multi-Shot', text: "If it's ready." },
+          { cast: 'Aimed Shot', text: "If it's ready. A 2 s cast, and [[Auto Shot]] keeps firing through it." },
           { cast: 'Rapid Fire', text: 'Out of melee: from 5 s in, on cooldown. Your racial and other cooldowns go at the pull.' },
         ] },
         { step: 'move', title: 'Walk in', when: 'Your Auto Shot goes off.', text: "Go straight away. Your swing will restart the bow's timer, so the sooner it lands after the shot, the less bow time it costs." },
@@ -196,7 +196,7 @@ window.GUIDE = {
         { text: 'Each weave lasts as long as your slower weapon, so pick the two-hander and the bow as a pair: Arcanite Reaper with Blackcrow on the Max set, Arcanite Reaper with Deep Jungle Rifle on the AV set, The Blackrock Slicer with Bloodseeker on Cheap.' },
         { text: 'Step out just past the dead zone. It ends at 11.67 yd, so about 12 to 13 yd is enough; every step further is walking you\'ll have to do again.' },
         { text: 'Turn off the combat setting that swaps between Auto Attack and Auto Shot when you change range: it can delay both your next swing and your next shot.' },
-        { text: 'Mana is on your side: max weave hardly ever runs dry with full buffs, while normal weave runs dry around 3:30. At 5 minutes max weave is 22 ahead (1040 against 1017).' },
+        { text: 'Mana is on your side: max weave hardly ever runs dry with full buffs, while normal weave runs dry around 3:30. At 5 minutes max weave is 29 ahead (1046 against 1017).' },
         { text: 'Your reactions set the pace. The sim plays with 150 to 350 ms; SV Weave stayed ahead of MM Turret up to about 0.66 s reactions (2026-11-03).' },
       ],
     },
@@ -237,7 +237,7 @@ window.GUIDE = {
       tips: [
         { text: 'The difference from max weave: you don\'t go in on every shot. Your shots come first, and you go in to spend your melee cooldowns, then stay at range until they\'re back.' },
         { text: 'Two or more targets: [[Multi-Shot]] in place of [[Aimed Shot]], and [[Explosive Trap]] at your feet while you\'re in melee. Five or more: [[Volley]]. [[Serpent Sting]] up to three targets while you\'re above half mana.' },
-        { text: '5 DPS behind max weave in a 3 minute fight, but it runs out of mana around 3:30: 22 behind at 5 minutes. Fine for short fights, or while max weave\'s pace is too much.' },
+        { text: '2 DPS ahead of max weave in a 1.5 minute fight and 8 behind in a 3 minute one, but it runs out of mana around 3:30: 29 behind at 5 minutes. Fine for short fights, or while max weave\'s pace is too much.' },
         { text: 'Dual wielding? Play this one: staying in melee gives the off hand time to swing. Two one-handers do 59 more here than with max weave, but a two-hander with max weave is still 68 higher.' },
         { text: 'Step out just past the dead zone. It ends at 11.67 yd, so about 12 to 13 yd is enough; every step further is walking you\'ll have to do again.' },
         { text: 'Turn off the combat setting that swaps between Auto Attack and Auto Shot when you change range: it can delay both your next swing and your next shot.' },
